@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react'
-import { TerminalBoot } from './components/TerminalBoot'
+import { useCallback, useState } from 'react'
+import { ChainLoader } from './components/ChainLoader'
 import { ThreeMap } from './components/ThreeMap'
 import { DossierPanel } from './components/DossierPanel'
 import { DistrictDetail } from './components/DistrictDetail'
@@ -10,13 +10,12 @@ import districtLore from '@/data/district-lore.json'
 type View = 'map' | 'detail'
 
 function App() {
-  const appRef = useRef<HTMLDivElement>(null)
   const [bootOverlayVisible, setBootOverlayVisible] = useState(true)
   const [selectedDistrictId, setSelectedDistrictId] = useState<number | null>(null)
   const [view, setView] = useState<View>('map')
 
   const handleBootComplete = useCallback(() => {
-    setTimeout(() => setBootOverlayVisible(false), 400)
+    setTimeout(() => setBootOverlayVisible(false), 300)
   }, [])
 
   const selectedLore = districtLore.find((d) => d.id === selectedDistrictId) ?? null
@@ -30,24 +29,12 @@ function App() {
   }, [])
 
   return (
-    <div ref={appRef} className="relative w-full h-full min-h-svh text-offwhite overflow-hidden">
+    <div className="relative w-full h-full min-h-svh text-offwhite overflow-hidden">
       <div className="app-bg" />
       <div className="noise-overlay" />
       <div className="coord-grid" />
 
-      <TerminalBoot containerRef={appRef} onComplete={handleBootComplete} />
-
-      <div
-        className={`fixed inset-0 z-20 bg-obsidian/92 flex items-center justify-center transition-opacity duration-500 ${
-          bootOverlayVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        <div className="relative flex flex-col items-center justify-center gap-3">
-          <div className="font-mono text-[10px] text-ash tracking-widest uppercase">lcd intranet // boot sequence</div>
-          <div className="h-px w-24 bg-gold" />
-          <div className="font-display text-xs text-gold tracking-widest">INITIALIZING NAVIGATION TERMINAL</div>
-        </div>
-      </div>
+      <ChainLoader onComplete={handleBootComplete} />
 
       {/* Title top-left */}
       <header className="absolute top-0 left-0 z-30 flex flex-col gap-1 px-5 py-4 corner-bracket-red tl pointer-events-none">

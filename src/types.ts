@@ -41,4 +41,11 @@ export interface DistrictLore {
     hazardLevel: string
   }
   images?: DistrictImage[]
+  sinners?: SinnerAffiliation[]
+}
+
+export interface SinnerAffiliation {
+  id: number
+  name: string
+  affiliation?: string
 }

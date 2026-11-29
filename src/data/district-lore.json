@@ -108,6 +108,18 @@
         "url": "https://static.wikitide.net/projectmoonwiki/thumb/e/e6/Limbus-CG-District4LCBranch.webp/120px-Limbus-CG-District4LCBranch.webp.png",
         "caption": "LC Branch D-02 Entrance"
       }
+    ],
+    "sinners": [
+      {
+        "id": 12,
+        "name": "Dante",
+        "affiliation": "LCB Manager (origin)"
+      },
+      {
+        "id": 3,
+        "name": "Don Quixote",
+        "affiliation": "Born in District 4"
+      }
     ]
   },
   {
@@ -319,6 +331,23 @@
         "url": "https://static.wikitide.net/projectmoonwiki/thumb/7/77/Limbus-CG-HC-EunbungsOutside.webp/400px-Limbus-CG-HC-EunbungsOutside.webp.png",
         "caption": "Eunbong's Bar & Fryers"
       }
+    ],
+    "sinners": [
+      {
+        "id": 1,
+        "name": "Yi Sang",
+        "affiliation": "Calw"
+      },
+      {
+        "id": 9,
+        "name": "Sinclair",
+        "affiliation": "Calw"
+      },
+      {
+        "id": 10,
+        "name": "Outis",
+        "affiliation": "K Corp."
+      }
     ]
   },
   {
@@ -481,7 +510,14 @@
       "hazardLevel": "CAUTION"
     },
     "spoilerLevel": 1,
-    "images": []
+    "images": [],
+    "sinners": [
+      {
+        "id": 6,
+        "name": "Ishmael",
+        "affiliation": "R Corp. / Rabbit Team"
+      }
+    ]
   },
   {
     "id": 19,
@@ -570,6 +606,23 @@
         "url": "https://static.wikitide.net/projectmoonwiki/thumb/1/1e/Limbus-CG-District20Nest.webp/400px-Limbus-CG-District20Nest.webp.png",
         "caption": "Nest"
       }
+    ],
+    "sinners": [
+      {
+        "id": 2,
+        "name": "Faust",
+        "affiliation": "T Corp. / TimeTrack"
+      },
+      {
+        "id": 4,
+        "name": "Ryōshū",
+        "affiliation": "T Corp. / Yurodiviye"
+      },
+      {
+        "id": 7,
+        "name": "Hong Lu",
+        "affiliation": "T Corp. / Yurodiviye"
+      }
     ]
   },
   {
@@ -612,6 +665,13 @@
         "url": "https://static.wikitide.net/projectmoonwiki/thumb/1/11/Limbus-CG-SEA-Shore-3.webp/400px-Limbus-CG-SEA-Shore-3.webp.png",
         "caption": "Shore"
       }
+    ],
+    "sinners": [
+      {
+        "id": 8,
+        "name": "Heathcliff",
+        "affiliation": "U Corp. / Twinhook Pirates"
+      }
     ]
   },
   {
@@ -635,7 +695,14 @@
       "hazardLevel": "NOTICE"
     },
     "spoilerLevel": 1,
-    "images": []
+    "images": [],
+    "sinners": [
+      {
+        "id": 5,
+        "name": "Meursault",
+        "affiliation": "V Corp."
+      }
+    ]
   },
   {
     "id": 23,
@@ -658,7 +725,14 @@
       "hazardLevel": "CAUTION"
     },
     "spoilerLevel": 1,
-    "images": []
+    "images": [],
+    "sinners": [
+      {
+        "id": 11,
+        "name": "Gregor",
+        "affiliation": "W Corp. / WARP Corp."
+      }
+    ]
   },
   {
     "id": 24,
@@ -704,7 +778,14 @@
       "hazardLevel": "REDACTED"
     },
     "spoilerLevel": 3,
-    "images": []
+    "images": [],
+    "sinners": [
+      {
+        "id": 12,
+        "name": "Rodion",
+        "affiliation": "Y Corp."
+      }
+    ]
   },
   {
     "id": 26,

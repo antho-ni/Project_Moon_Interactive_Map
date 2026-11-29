@@ -223,6 +223,22 @@ export function DossierPanel({ district, spoilerLevel, onClose, onEnterDistrict 
               <div className="font-mono text-[10px] text-ash uppercase tracking-wider mb-1.5">LIMBUS COMPANY APPEARANCE</div>
               <span className="font-mono text-xs text-gold">{district.lcbAppearance}</span>
             </div>
+
+            {district.sinners && district.sinners.length > 0 && (
+              <div className="dossier-reveal mb-5 space-y-2">
+                <div className="font-mono text-[10px] text-ash uppercase tracking-wider mb-2">SINNERS PRESENT</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {district.sinners.map((sinner) => (
+                    <figure key={sinner.id} className="relative w-full aspect-video rounded border border-line/30 overflow-hidden bg-[#0a0a0b] flex items-center justify-center">
+                      <span className="font-mono text-[10px] text-gold text-center p-2">{sinner.name}</span>
+                      <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-[#0d0505]/90 backdrop-blur text-[9px] text-ash font-mono text-center">
+                        {sinner.affiliation || ''}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
           </>
         )}
 

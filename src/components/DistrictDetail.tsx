@@ -141,6 +141,26 @@ export function DistrictDetail({ district, onClose }: DistrictDetailProps) {
           </div>
         </div>
 
+        {/* Sinners Present */}
+        {district.sinners && district.sinners.length > 0 && (
+          <div className="detail-reveal space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-px h-4 bg-gold" />
+              <h3 className="font-display text-sm text-gold uppercase tracking-wider">SINNERS PRESENT</h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              {district.sinners.map((sinner) => (
+                <figure key={sinner.id} className="relative w-full aspect-square rounded border border-line/30 overflow-hidden bg-[#0a0a0b] flex items-center justify-center">
+                  <span className="font-mono text-[10px] text-gold text-center p-2">{sinner.name}</span>
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-[#0d0505]/90 backdrop-blur text-[9px] text-ash font-mono text-center">
+                    {sinner.affiliation || ''}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Nest */}
         <div className="detail-reveal space-y-4">
           <div className="flex items-center gap-3">

@@ -1,0 +1,165 @@
+import { useRef } from 'react'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import type { DistrictLore } from '@/types'
+
+gsap.registerPlugin()
+
+interface DistrictDetailProps {
+  district: DistrictLore
+  onClose: () => void
+}
+
+export function DistrictDetail({ district, onClose }: DistrictDetailProps) {
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      const panel = panelRef.current
+      if (!panel) return
+      gsap.fromTo(
+        panel,
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }
+      )
+      const items = gsap.utils.toArray('.detail-reveal', panel)
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.25, stagger: 0.06, ease: 'power2.out', delay: 0.1 }
+      )
+    },
+    { scope: panelRef, dependencies: [] }
+  )
+
+  const chip = (label: string, value: string) => (
+    <div className="detail-chip">
+      <span className="detail-chip-label">{label}</span>
+      <span className="detail-chip-value">{value}</span>
+    </div>
+  )
+
+  return (
+    <div ref={panelRef} className="district-detail fixed inset-0 z-50 bg-[#0d0505]/96 backdrop-blur-md flex flex-col pointer-events-auto">
+      {/* Header */}
+      <div className="flex items-center justify-between p-6 border-b border-line/40 corner-bracket-red tl">
+        <div className="flex items-center gap-4">
+          <div className="w-10 h-10 bg-gold rounded flex items-center justify-center">
+            <span className="text-[#0d0505] font-bold text-xl">{district.letter}</span>
+          </div>
+          <div>
+            <h2 className="limbus-title text-gold text-2xl tracking-widest">
+              DISTRICT {district.id} — {district.wing.toUpperCase()}
+            </h2>
+            <p className="eyebrow text-xs">
+              QUARTER: {district.quarter.charAt(0).toUpperCase() + district.quarter.slice(1)}  •  RING: {district.keyDetails.ring.toUpperCase()}
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={onClose}
+          className="p-2 hover:text-gold transition font-mono text-xs text-ash"
+        >
+          [EXIT DISTRICT]
+        </button>
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 overflow-y-auto p-6 space-y-8">
+        {/* Overview */}
+        <div className="detail-reveal space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-px h-4 bg-gold" />
+            <h3 className="font-display text-sm text-gold uppercase tracking-wider">OVERVIEW</h3>
+          </div>
+          <p className="font-body text-sm text-offwhite/90 leading-relaxed">
+            {district.overview}
+          </p>
+        </div>
+
+        {/* Key details chips */}
+        <div className="detail-reveal">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-px h-4 bg-gold" />
+            <h3 className="font-display text-sm text-gold uppercase tracking-wider">DISTRICT DATA</h3>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {chip('WING', district.wing)}
+            {chip('LETTER', district.letter)}
+            {chip('QUARTER', district.quarter.toUpperCase())}
+            {chip('RING', district.keyDetails.ring.toUpperCase())}
+            {chip('HAZARD', district.keyDetails.hazardLevel)}
+            {chip('SINGULARITY', district.singularity)}
+          </div>
+        </div>
+
+        {/* Nest */}
+        <div className="detail-reveal space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-px h-4 bg-gold" />
+            <h3 className="font-display text-sm text-gold uppercase tracking-wider">THE NEST</h3>
+          </div>
+          <p className="font-body text-sm text-offwhite/85 leading-relaxed">
+            {district.nestDescription}
+          </p>
+        </div>
+
+        {/* Backstreets */}
+        <div className="detail-reveal space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-px h-4 bg-gold" />
+            <h3 className="font-display text-sm text-gold uppercase tracking-wider">THE BACKSTREETS</h3>
+          </div>
+          <p className="font-body text-sm text-offwhite/85 leading-relaxed">
+            {district.backstreetsDescription}
+          </p>
+        </div>
+
+        {/* Factions */}
+        <div className="detail-reveal space-y-4">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-px h-4 bg-gold" />
+            <h3 className="font-display text-sm text-gold uppercase tracking-wider">FACTIONS &amp; SYNDICATES</h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {district.factions.map((faction) => (
+              <span key={faction} className="faction-chip">
+                {faction}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* LCB Appearance */}
+        <div className="detail-reveal space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-px h-4 bg-gold" />
+            <h3 className="font-display text-sm text-gold uppercase tracking-wider">LIMBUS COMPANY APPEARANCE</h3>
+          </div>
+          <p className="font-mono text-sm text-gold">
+            {district.lcbAppearance}
+          </p>
+        </div>
+
+        {/* Advisory */}
+        <div className="detail-reveal space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-px h-4 bg-gold" />
+            <h3 className="font-display text-sm text-crimson uppercase tracking-wider">SURVIVAL ADVISORY</h3>
+          </div>
+          <div className="hazard-block p-4 rounded border border-crimson/40 text-sm text-offwhite/90 leading-relaxed" style={{
+            backgroundImage: 'repeating-linear-gradient(45deg, #ff3b3b15, #ff3b3b15 8px, transparent 8px, transparent 16px)',
+          }}>
+            {district.advisory}
+          </div>
+        </div>
+
+        <div className="pt-12">
+          <p className="text-[10px] text-ash font-mono uppercase tracking-wider">
+            lcb navigation terminal // district intelligence // spoiler shield active
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}

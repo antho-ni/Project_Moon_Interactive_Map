@@ -1,0 +1,304 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>District Map 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: full-bleed 3D stage, info card bottom-left, district index right (stacks under on phones) */
+:root {
+  --bg: #07090d;
+  --panel: rgba(18, 8, 10, 0.82);
+  --line: #5a1d24;
+  --red: #ff3b3b;
+  --red-dim: #a82a30;
+  --text: #f1d9d9;
+  --muted: #a58a8d;
+  --font-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+canvas { display: block; touch-action: none; }
+.ui { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; }
+.card { pointer-events: auto; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); padding: 14px 16px; min-width: 0; }
+.info { width: min(320px, 100%); }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.big { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 8px; }
+.letter { font-family: var(--font-display); font-size: 64px; line-height: .9; color: var(--red); text-shadow: 0 0 18px rgba(255,59,59,.5); }
+.dname { font-family: var(--font-display); font-size: 24px; letter-spacing: .06em; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
+dt { color: var(--muted); }
+dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hint { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.index { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; width: min(380px, 100%); }
+.index button { font: 600 14px var(--font-display); letter-spacing: .04em; background: transparent; color: var(--red-dim); border: 1px solid var(--line); padding: 6px 0; cursor: pointer; }
+.index button:hover, .index button[aria-pressed="true"] { color: var(--bg); background: var(--red); border-color: var(--red); }
+.index button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.title { position: fixed; top: 0; left: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-left: max(16px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.title h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: .08em; text-shadow: 0 0 20px rgba(255,59,59,.45); }
+.title p { margin: 2px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.reset { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(16px, env(safe-area-inset-right, 0px)); font: 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text); background: var(--panel); border: 1px solid var(--line); padding: 8px 12px; cursor: pointer; }
+.reset:hover { border-color: var(--red); }
+.reset:focus-visible { outline: 2px solid var(--text); }
+@media (max-width: 760px) { .ui { flex-direction: column; align-items: stretch; } .info, .index { width: 100%; } .letter { font-size: 48px; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+
+<div id="stage"></div>
+<div class="title"><h1>District Map</h1><p>25 districts · 5 rings · drag to orbit</p></div>
+<button class="reset" id="reset" type="button">Reset view</button>
+<div class="ui">
+  <section class="card info" aria-live="polite">
+    <p class="eyebrow" id="ring">Select a district</p>
+    <div class="big"><span class="letter" id="letter">A</span><span class="dname" id="dname">District 1</span></div>
+    <dl>
+      <dt>Ring</dt><dd id="d-ring">Core</dd>
+      <dt>Elevation</dt><dd id="d-h">56 m</dd>
+      <dt>Borders</dt><dd id="d-n">–</dd>
+    </dl>
+    <p class="hint">Click a district or pick a letter. Heights step down from the center outward.</p>
+  </section>
+  <nav class="card index" id="index" aria-label="Districts"></nav>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  var W = 1200, H = 675, CX = 390, CY = 340; // image px; scene is centered on (CX, CY)
+
+  // District seeds traced from the label positions in the source map (image px)
+  var seeds = {
+    A:[405,365],B:[380,305],C:[467,308],D:[464,404],E:[353,435],F:[299,327],G:[356,234],H:[497,240],
+    I:[561,347],J:[513,473],K:[378,513],L:[271,461],M:[214,331],N:[241,198],O:[354,153],P:[458,150],
+    Q:[607,210],R:[663,402],S:[613,543],T:[479,577],U:[328,590],V:[187,485],W:[113,326],X:[133,184],Y:[288,83]
+  };
+  var outer = [[335,37],[415,55],[520,122],[600,140],[670,185],[700,285],[735,330],[735,420],[720,497],[715,505],
+    [680,570],[600,598],[540,598],[480,625],[410,640],[360,648],[300,635],[250,610],[225,575],[195,568],
+    [130,490],[110,430],[60,380],[45,320],[60,250],[65,190],[100,125],[160,65],[250,45]];
+  var rail = [[645,18],[745,60],[800,170],[850,300],[858,480],[830,520],[760,615],[720,655]];
+  var rings = { core:['A'], inner:['B','C','D','E'], middle:['F','G','H','I','J','K','L'] };
+  var ringName = { core:'Core', inner:'Inner ring', middle:'Middle ring', outer:'Outer ring' };
+  var ringH = { core:56, inner:40, middle:28, outer:16 };
+
+  function ringOf(k) { for (var r in rings) if (rings[r].indexOf(k) >= 0) return r; return 'outer'; }
+
+  // Voronoi cell by half-plane clipping against the outer boundary
+  function clip(poly, a, b) {
+    var mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2, dx = b[0]-a[0], dy = b[1]-a[1];
+    function side(p) { return (p[0]-mx)*dx + (p[1]-my)*dy; }
+    var out = [];
+    for (var i = 0; i < poly.length; i++) {
+      var p = poly[i], q = poly[(i+1)%poly.length], sp = side(p), sq = side(q);
+      if (sp <= 0) out.push(p);
+      if ((sp < 0 && sq > 0) || (sp > 0 && sq < 0)) {
+        var t = sp/(sp - sq); out.push([p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t]);
+      }
+    }
+    return out;
+  }
+  function cell(k) {
+    var poly = outer.slice();
+    for (var j in seeds) if (j !== k) poly = clip(poly, seeds[k], seeds[j]);
+    return poly;
+  }
+  function centroid(p) { var x=0,y=0; p.forEach(function(v){x+=v[0];y+=v[1];}); return [x/p.length,y/p.length]; }
+
+  var keys = Object.keys(seeds);
+  var cells = {}; keys.forEach(function(k){ cells[k] = cell(k); });
+  // neighbors: cells sharing at least two close vertices
+  function neighbors(k) {
+    return keys.filter(function(o){
+      if (o === k) return false; var n = 0;
+      cells[k].forEach(function(a){ cells[o].forEach(function(b){ if (Math.abs(a[0]-b[0])<1.5 && Math.abs(a[1]-b[1])<1.5) n++; }); });
+      return n >= 2;
+    });
+  }
+
+  var stage = document.getElementById('stage');
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.appendChild(renderer.domElement);
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x07090d);
+  scene.fog = new THREE.FogExp2(0x07090d, 0.0009);
+  var camera = new THREE.PerspectiveCamera(40, 1, 1, 4000);
+  var home = new THREE.Vector3(-230, 520, 720);
+  camera.position.copy(home);
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI*0.48; controls.minDistance = 150; controls.maxDistance = 1400;
+  controls.target.set(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0xff9a9a, 0.55));
+  var sun = new THREE.DirectionalLight(0xffc0c0, 0.9); sun.position.set(-300, 600, 300); scene.add(sun);
+  var rim = new THREE.PointLight(0xff2a2a, 1.2, 1200); rim.position.set(0, 300, 0); scene.add(rim);
+
+  // ground: dark water and grid
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshBasicMaterial({ color: 0x090c14 }));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -3; scene.add(ground);
+  var grid = new THREE.GridHelper(2400, 60, 0x2a0f14, 0x1a0b0f); grid.position.y = -2; scene.add(grid);
+
+  // Procedural surface texture, drawn in map units and rendered at 3x for sharp edges
+  var S = 3, cv = document.createElement('canvas'); cv.width = W*S; cv.height = H*S;
+  var tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1/W, 1/H); tex.offset.set(CX/W, (H-CY)/H);
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  function rng(seed) { return function () { seed = (seed*1664525 + 1013904223) % 4294967296; return seed/4294967296; }; }
+  function paint() {
+    var g = cv.getContext('2d'); g.setTransform(S,0,0,S,0,0);
+    g.fillStyle = '#12060a'; g.fillRect(0, 0, W, H);
+    keys.forEach(function (k, i) {
+      var r = ringOf(k), rnd = rng(1000 + i*97), c = cells[k], sc = centroid(c);
+      var lum = { core: 0.42, inner: 0.32, middle: 0.24, outer: 0.18 }[r];
+      g.save(); g.beginPath(); c.forEach(function (p, j) { j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath(); g.clip();
+      var gr = g.createRadialGradient(sc[0], sc[1], 0, sc[0], sc[1], 130);
+      gr.addColorStop(0, 'rgba(' + Math.round(150*lum*2.2) + ',16,24,1)'); gr.addColorStop(1, 'rgba(' + Math.round(90*lum*2.2) + ',8,14,1)');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      // city blocks on a rotated street grid
+      g.translate(sc[0], sc[1]); g.rotate((rnd()-0.5) * 1.2);
+      var step = 9 + rnd()*7;
+      for (var x = -200; x < 200; x += step) for (var y = -200; y < 200; y += step) {
+        if (rnd() < 0.16) continue;
+        var a = 0.10 + rnd()*0.30*lum*2;
+        g.fillStyle = 'rgba(255,' + Math.round(40 + rnd()*50) + ',' + Math.round(40 + rnd()*40) + ',' + a.toFixed(3) + ')';
+        g.fillRect(x + 1.2, y + 1.2, step*(0.55 + rnd()*0.35), step*(0.55 + rnd()*0.35));
+      }
+      g.strokeStyle = 'rgba(255,70,70,' + (0.10 + lum*0.2) + ')'; g.lineWidth = 0.35;
+      g.beginPath();
+      for (var s = -200; s <= 200; s += step) { g.moveTo(s, -200); g.lineTo(s, 200); g.moveTo(-200, s); g.lineTo(200, s); }
+      g.stroke();
+      g.strokeStyle = 'rgba(255,90,90,.35)'; g.lineWidth = 0.8; g.beginPath();   // avenues
+      for (var n = 0; n < 3; n++) { var o = (rnd()-0.5)*160; g.moveTo(o, -200); g.lineTo(o + (rnd()-0.5)*60, 200); }
+      g.stroke();
+      g.restore();
+      // glowing district border
+      g.save(); g.beginPath(); c.forEach(function (p, j) { j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath();
+      g.shadowColor = 'rgba(255,50,50,.9)'; g.shadowBlur = 5; g.strokeStyle = 'rgba(255,80,80,.9)'; g.lineWidth = 1.1; g.stroke(); g.restore();
+    });
+    // fine overlay grid
+    g.strokeStyle = 'rgba(255,60,60,.06)'; g.lineWidth = 0.3; g.beginPath();
+    for (var gx = 0; gx <= W; gx += 20) { g.moveTo(gx, 0); g.lineTo(gx, H); }
+    for (var gy = 0; gy <= H; gy += 20) { g.moveTo(0, gy); g.lineTo(W, gy); }
+    g.stroke();
+    // labels
+    g.textAlign = 'center';
+    keys.forEach(function (k, i) {
+      var p = seeds[k];
+      g.save(); g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 6;
+      g.fillStyle = '#ff5757'; g.font = '34px "Bebas Neue", Impact, sans-serif'; g.fillText(k, p[0], p[1] + 8);
+      g.shadowBlur = 0; g.fillStyle = '#e9a9a9'; g.font = '500 5.5px "IBM Plex Mono", monospace'; g.fillText('DISTRICT ' + (i + 1), p[0], p[1] + 20);
+      g.restore();
+    });
+    tex.needsUpdate = true;
+  }
+  paint();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
+
+  var meshes = [], byKey = {};
+  var sideMat = new THREE.MeshStandardMaterial({ color: 0x4a0f14, emissive: 0x2a0508, roughness: .8 });
+
+  keys.forEach(function (k, idx) {
+    var c = centroid(cells[k]), shrink = 0.985;
+    var pts = cells[k].map(function (p) { return new THREE.Vector2(CX*0 + (c[0]+(p[0]-c[0])*shrink) - CX, CY - (c[1]+(p[1]-c[1])*shrink)); });
+    var r = ringOf(k);
+    var h = ringH[r] + ((idx*37)%7) * 1.5;
+    var geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: h, bevelEnabled: false });
+    var top = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.55, color: 0xffffff, roughness: .9 });
+    var m = new THREE.Mesh(geo, [top, sideMat]);
+    m.rotation.x = -Math.PI/2;
+    m.userData = { key: k, h: h, ring: r, base: top };
+    scene.add(m); meshes.push(m); byKey[k] = m;
+
+    var edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0xff4a4a, transparent: true, opacity: .75 }));
+    edges.rotation.x = -Math.PI/2; scene.add(edges);
+
+  });
+
+  // rail line on the east edge
+  var railPts = rail.map(function(p){ return new THREE.Vector3(p[0]-CX, 1, p[1]-CY); });
+  var rl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(railPts), new THREE.LineDashedMaterial({ color: 0xff4040, dashSize: 8, gapSize: 5 }));
+  rl.computeLineDistances(); scene.add(rl);
+
+  // UI
+  var idxEl = document.getElementById('index');
+  var el = { ring: document.getElementById('ring'), letter: document.getElementById('letter'), dname: document.getElementById('dname'),
+    dring: document.getElementById('d-ring'), dh: document.getElementById('d-h'), dn: document.getElementById('d-n') };
+  keys.forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function(){ select(k, true); });
+    idxEl.appendChild(b);
+  });
+
+  var selected = null, hovered = null, fly = null;
+  function setEmissive(m, v) { m.userData.base.emissiveIntensity = v; }
+  function select(k, focus) {
+    if (selected) { setEmissive(byKey[selected], 0.55); byKey[selected].position.y = 0; }
+    selected = k;
+    var m = byKey[k], n = keys.indexOf(k) + 1;
+    setEmissive(m, 1.5); m.position.y = 6;
+    el.ring.textContent = 'Selected'; el.letter.textContent = k; el.dname.textContent = 'District ' + n;
+    el.dring.textContent = ringName[m.userData.ring]; el.dh.textContent = Math.round(m.userData.h) + ' m';
+    el.dn.textContent = neighbors(k).join(' · ');
+    Array.prototype.forEach.call(idxEl.children, function (b) { b.setAttribute('aria-pressed', b.textContent === k ? 'true' : 'false'); });
+    if (focus) {
+      var s = seeds[k], t = new THREE.Vector3(s[0]-CX, 0, s[1]-CY);
+      fly = { t: 0, fromT: controls.target.clone(), toT: t, fromP: camera.position.clone(), toP: t.clone().add(new THREE.Vector3(-120, 260, 300)) };
+    }
+  }
+  document.getElementById('reset').addEventListener('click', function () {
+    fly = { t: 0, fromT: controls.target.clone(), toT: new THREE.Vector3(), fromP: camera.position.clone(), toP: home.clone() };
+  });
+
+  var ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), down = null;
+  function pick(e) {
+    var r = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(mouse, camera);
+    var hit = ray.intersectObjects(meshes)[0];
+    return hit ? hit.object.userData.key : null;
+  }
+  renderer.domElement.addEventListener('pointerdown', function(e){ down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', function(e){
+    if (down && Math.hypot(e.clientX-down[0], e.clientY-down[1]) < 5) { var k = pick(e); if (k) select(k, false); }
+    down = null;
+  });
+  renderer.domElement.addEventListener('pointermove', function(e){
+    if (e.pointerType === 'touch') return;
+    var k = pick(e);
+    if (k !== hovered) {
+      if (hovered && hovered !== selected) setEmissive(byKey[hovered], 0.55);
+      hovered = k; if (k && k !== selected) setEmissive(byKey[k], 1.0);
+      renderer.domElement.style.cursor = k ? 'pointer' : 'grab';
+    }
+  });
+
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h); camera.aspect = w/h;
+    if (w < 700) { home.set(-120, 760, 980); }
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+  camera.position.copy(home);
+  select('A', false);
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop() {
+    requestAnimationFrame(loop);
+    if (fly) {
+      fly.t = Math.min(1, fly.t + (reduce ? 1 : 0.035));
+      var e = 1 - Math.pow(1 - fly.t, 3);
+      controls.target.lerpVectors(fly.fromT, fly.toT, e);
+      camera.position.lerpVectors(fly.fromP, fly.toP, e);
+      if (fly.t >= 1) fly = null;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  loop();
+})();
+</script>
+
+</body></html>

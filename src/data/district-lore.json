@@ -1,0 +1,589 @@
+[
+  {
+    "id": 1,
+    "district": "District 1",
+    "wing": "A Corp.",
+    "letter": "A",
+    "quarter": "central",
+    "overview": "The central governing authority of The City. District 1 houses The Head, the ultimate governing body of the City, and enforces universal City Taboos such as the ban on artificial intelligence and firearm manufacturing laws.",
+    "nestDescription": "The core of The City where The Head resides. The safest and most heavily monitored area, governed directly by Arbiters and Beholders.",
+    "backstreetsDescription": "Little is publicly disclosed about District 1's Backstreets. Access requires Head-level clearance, and violation of Head Taboos results in immediate Arbiter deployment.",
+    "singularity": "Classified (Arbiters & Beholders)",
+    "factions": [
+      "The Head",
+      "Arbiters",
+      "Beholders"
+    ],
+    "lcbAppearance": "Mentioned (The Head)",
+    "advisory": "EXTREME HAZARD: Violation of Head Taboos results in immediate Arbiter deployment.",
+    "keyDetails": {
+      "ring": "center",
+      "notable": "Central governing authority; home of The Head",
+      "hazardLevel": "EXTREME"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 2,
+    "district": "District 2",
+    "wing": "B Corp.",
+    "letter": "B",
+    "quarter": "northern",
+    "overview": "One of the Wings bordering the central core. Little is publicly disclosed about its Singularity.",
+    "nestDescription": "Governed by B Corp. Security. Heavily monitored by the Head's Arbiters.",
+    "backstreetsDescription": "Restricted access. Unauthorized entry prohibited.",
+    "singularity": "Classified",
+    "factions": [
+      "B Corp. Security",
+      "The Head"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "RESTRICTED: Access requires Head-level clearance.",
+    "keyDetails": {
+      "ring": "nest",
+      "notable": "Wing bordering the central core",
+      "hazardLevel": "RESTRICTED"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 3,
+    "district": "District 3",
+    "wing": "C Corp.",
+    "letter": "C",
+    "quarter": "northern",
+    "overview": "One of the Wings bordering the central core. Heavily monitored by the Head's Arbiters.",
+    "nestDescription": "Governed by C Corp. Security.",
+    "backstreetsDescription": "Unauthorized entry prohibited.",
+    "singularity": "Classified",
+    "factions": [
+      "C Corp. Security",
+      "The Head"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "RESTRICTED: Unauthorized entry prohibited.",
+    "keyDetails": {
+      "ring": "nest",
+      "notable": "Wing bordering the central core",
+      "hazardLevel": "RESTRICTED"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 4,
+    "district": "District 4",
+    "wing": "D Corp.",
+    "letter": "D",
+    "quarter": "southern",
+    "overview": "A devastated, war-torn district housing a ruined Lobotomy Corporation branch. Site of Dante's initial awakening and the recruitment of the twelve Sinners. The primary location of Prologue: Selva Oscura and Canto I: The Outcast.",
+    "nestDescription": "Ruined Lobotomy Corporation branch, now heavily damaged from conflict.",
+    "backstreetsDescription": "Decrepit and dreary urban jungle hosting Old G Corp. members and low-level thugs. Features a gloomy forest where Dante first encounters Panther, Wolf, and Lion.",
+    "singularity": "Unknown",
+    "factions": [
+      "LCB",
+      "Old G Corp. Veterans",
+      "Hermann's Group"
+    ],
+    "lcbAppearance": "Canto I: The Outcast",
+    "advisory": "CAUTION: Heavy structural instability and lingering Abnormality activity underground.",
+    "keyDetails": {
+      "ring": "nest",
+      "notable": "LCB origin site; ruined Lobotomy Corporation branch",
+      "hazardLevel": "CAUTION"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 5,
+    "district": "District 5",
+    "wing": "E Corp.",
+    "letter": "E",
+    "quarter": "northern",
+    "overview": "An industrial Wing situated in the outer ring. Production quotas are strictly enforced.",
+    "nestDescription": "Industrial production sector with strict quota enforcement.",
+    "backstreetsDescription": "Shift schedules are mandatory; tardiness is penalized.",
+    "singularity": "Classified",
+    "factions": [
+      "E Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "NOTICE: Shift schedules are mandatory. Tardiness is penalized.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "Industrial production with strict quotas",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 6,
+    "district": "District 6",
+    "wing": "F Corp.",
+    "letter": "F",
+    "quarter": "eastern",
+    "overview": "Outer-ring district known for automated manufacturing plants.",
+    "nestDescription": "Automated manufacturing plants.",
+    "backstreetsDescription": "Automated defense turrets active after hours.",
+    "singularity": "Classified",
+    "factions": [
+      "F Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "CAUTION: Automated defense turrets active after hours.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "Automated manufacturing",
+      "hazardLevel": "CAUTION"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 7,
+    "district": "District 7",
+    "wing": "G Corp.",
+    "letter": "G",
+    "quarter": "eastern",
+    "overview": "Former home of Roland, the Iron Fairy. Site of the infamous massacre that shattered the old G Corp. Security forces. Now associated with Hongyuan Bioengineering Group.",
+    "nestDescription": "Site of high-casualty historical incidents.",
+    "backstreetsDescription": "Area associated with Roland's backstory and the G Corp. massacre.",
+    "singularity": "Classified",
+    "factions": [
+      "Old G Corp. Veterans"
+    ],
+    "lcbAppearance": "Mentioned (Roland's Backstory)",
+    "advisory": "WARNING: Area associated with high-casualty historical incidents.",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "Roland's home; site of G Corp. massacre",
+      "hazardLevel": "WARNING"
+    },
+    "spoilerLevel": 2
+  },
+  {
+    "id": 8,
+    "district": "District 8",
+    "wing": "Hongyuan Bioengineering Group",
+    "letter": "H",
+    "quarter": "eastern",
+    "overview": "Nearly the entirety of District 8 consists of the Hongyuan Complex, a massive construction containing both Backstreets and Nest. Buildings periodically shift and move, reallocating property sizes based on net worth. The central Nest is denoted by a massive, crimson-roofed pagoda.",
+    "nestDescription": "Massive crimson-roofed pagoda. The leading class (Jia Family) holds bulk power through Family Hierarchy Examinations.",
+    "backstreetsDescription": "Tightly packed buildings in an intricate maze. Many civilians rely on Boluses from the Wing's Singularity, creating a population of mutated people called 'regulars'. Life Insurance technology can revive people with intact heads.",
+    "singularity": "Unknown",
+    "factions": [
+      "LCB"
+    ],
+    "lcbAppearance": "Mentioned (LCB Route)",
+    "advisory": "NOTICE: Bus terminal only. Disembark at your own risk.",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "Hongyuan Complex; crimson-roofed pagoda",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 9,
+    "district": "District 9",
+    "wing": "I Corp.",
+    "letter": "I",
+    "quarter": "eastern",
+    "overview": "Also known as the 'Streets of Music.' District 9's Backstreets were the location of the most well-known case of the Distortion Phenomenon, the Pianist. Architecture features prominent metropolitan buildings with several skyscrapers visible amidst the Distortion's destruction.",
+    "nestDescription": "Metropolitan architecture with skyscrapers.",
+    "backstreetsDescription": "Site of the Pianist Distortion Phenomenon. Skyscrapers visible amidst destruction.",
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "lcbAppearance": "Classified",
+    "advisory": "REDACTED",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "Streets of Music; Pianist Distortion case",
+      "hazardLevel": "REDACTED"
+    },
+    "spoilerLevel": 3
+  },
+  {
+    "id": 10,
+    "district": "District 10",
+    "wing": "J Corp.",
+    "letter": "J",
+    "quarter": "southern",
+    "overview": "Known as the 'Nest of Gambling.' Luck governs everyday life, with decisions determined by random Fortune Wheels. Syndicates like Los Mariachis, Tingtang Gang, Tieqiu Crew, and Yurodiviye hold high power. Underground mines and projects rely on slave labor for those who fail to pay debts.",
+    "nestDescription": "Major glitzy casinos at points of interest.",
+    "backstreetsDescription": "Rundown areas with scrapyards outside casino entrances. Heavy reliance on gambling; Öufi Association frequently collaborates with Offices.",
+    "singularity": "Conceptual Locking / Wishpower Extraction",
+    "factions": [
+      "Tingtang Gang",
+      "Tieqiu Crew",
+      "Yurodiviye"
+    ],
+    "lcbAppearance": "Canto II: The Unloving",
+    "advisory": "NOTICE: Avoid high-stakes wagering in Backstreets parlors; probability manipulation is common.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "Nest of Gambling; Fortune Wheels",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 11,
+    "district": "District 11",
+    "wing": "K Corp.",
+    "letter": "K",
+    "quarter": "southern",
+    "overview": "Famous for production of Ampules, small healing vials produced by K Corp.'s Singularity. Notably advanced in technology with modern, futuristic appearance. Among the Nests, considered one of the safest. Entering requires a large amount of paperwork with constant security monitoring at checkpoints.",
+    "nestDescription": "Modern, futuristic appearance. One of the safest Nests. Entry requires paperwork and security monitoring.",
+    "backstreetsDescription": "Many crooks look to steal visas to gain access to the Nest. Calw, Sinclair's hometown, is located here in a forest connected to K Corp.",
+    "singularity": "HP Ampules / Nanobot Regeneration",
+    "factions": [
+      "K Corp. Security",
+      "N Corp. Inquisition",
+      "Technology Liberation Alliance"
+    ],
+    "lcbAppearance": "Canto III & Canto IV",
+    "advisory": "WARNING: All visual recording devices are strictly monitored. Do not document Singularity production.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "HP Ampule production; futuristic technology",
+      "hazardLevel": "WARNING"
+    },
+    "spoilerLevel": 2
+  },
+  {
+    "id": 12,
+    "district": "District 12",
+    "wing": "L Corp.",
+    "letter": "L",
+    "quarter": "southern",
+    "overview": "Previously owned by L Corp. (Lobotomy Corporation), better known as Lobotomy Corporation. The main setting of previous Project Moon titles. Following the fall of the Wing, it became disputed land fought for by many major factions, with The Library in the center.",
+    "nestDescription": "Remains of L Corp. Nest; now disputed land with The Library at its center.",
+    "backstreetsDescription": "Disputed land fought by major factions. Golden Boughs and assorted technologies left behind are housed here.",
+    "singularity": "Classified",
+    "factions": [
+      "L Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "NOTICE: Curfew enforced from 22:00 to 05:00.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "Former Lobotomy Corporation site; The Library",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 13,
+    "district": "District 13",
+    "wing": "MDM Entreprise",
+    "letter": "M",
+    "quarter": "western",
+    "overview": "Owned by MDM Entreprise, off-handedly mentioned for its rehabilitation facilities. Produces Moonlight Stones, which protect the wearer from psychological damage. Catherine signed her brother Hindley up for the Abyss Trauma Correctional Facility located here.",
+    "nestDescription": "Rehabilitation facilities owned by MDM Entreprise.",
+    "backstreetsDescription": "Abyss Trauma Correctional Facility. Liu Association known for use of Wing's products.",
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "lcbAppearance": "Classified",
+    "advisory": "REDACTED",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "MDM Entreprise; Moonlight Stones production",
+      "hazardLevel": "REDACTED"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 14,
+    "district": "District 14",
+    "wing": "Nagel und Hammer",
+    "letter": "N",
+    "quarter": "northern",
+    "overview": "Owned by Nagel und Hammer, one of the major antagonistic factions to Limbus Company's story. Known for fostering those that seek human experiences. A white-clad District made of plain buildings with uniquely grim commodities such as suicide booths.",
+    "nestDescription": "White-clad District of plain buildings. Well accomplished in educational departments.",
+    "backstreetsDescription": "Grim commodities such as suicide booths. Home to New League of Nine Littérateurs and N Corp. Inquisition.",
+    "singularity": "Faith / Religious Doctrine",
+    "factions": [
+      "N Corp. Inquisition",
+      "Technology Liberation Alliance"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "WARNING: Heresy is punishable by Inquisition tribunal.",
+    "keyDetails": {
+      "ring": "nest",
+      "notable": "Nagel und Hammer; human experience focus",
+      "hazardLevel": "WARNING"
+    },
+    "spoilerLevel": 2
+  },
+  {
+    "id": 15,
+    "district": "District 15",
+    "wing": "O Corp.",
+    "letter": "O",
+    "quarter": "northern",
+    "overview": "Outer-nest district focused on logistics and transport hubs.",
+    "nestDescription": "Logistics and transport hubs.",
+    "backstreetsDescription": "Cargo transit priority lanes active.",
+    "singularity": "Classified",
+    "factions": [
+      "O Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "NOTICE: Cargo transit priority lanes active.",
+    "keyDetails": {
+      "ring": "nest",
+      "notable": "Logistics and transport hubs",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 16,
+    "district": "District 16",
+    "wing": "P Corp.",
+    "letter": "P",
+    "quarter": "northern",
+    "overview": "Buildings are noted to be highly elastic and resistant due to P Corp.'s Singularity, featuring an art deco aesthetic. Its Backstreets were home to La Manchaland, a massive amusement park made out of blood occupied by Bloodfiends.",
+    "nestDescription": "Art deco aesthetic with elastic, resistant buildings.",
+    "backstreetsDescription": "La Manchaland, a massive amusement park made of blood, occupied by Bloodfiends that suddenly appear and disappear at regular intervals.",
+    "singularity": "Classified",
+    "factions": [
+      "P Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned (LCB Route)",
+    "advisory": "NOTICE: Bus terminal only. Disembark at your own risk.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "P Corp.; La Manchaland blood amusement park",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 17,
+    "district": "District 17",
+    "wing": "Q Corp.",
+    "letter": "Q",
+    "quarter": "eastern",
+    "overview": "Q Corp. creates glyphs often placed on cursed talismans that can cause various effects, such as strengthening weapons and creating fake buildings. Implied to house a relevant location to The Pinky.",
+    "nestDescription": "Glyph creation for cursed talismans.",
+    "backstreetsDescription": "Location implied to be relevant to The Pinky.",
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "lcbAppearance": "Classified",
+    "advisory": "REDACTED",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "Q Corp.; cursed glyph talismans",
+      "hazardLevel": "REDACTED"
+    },
+    "spoilerLevel": 3
+  },
+  {
+    "id": 18,
+    "district": "District 18",
+    "wing": "R Corp.",
+    "letter": "R",
+    "quarter": "eastern",
+    "overview": "Owned by R Corp. (RRR), the easternmost District in the City and base of R Corp.'s private military. Architecture bears no resemblance to neighbors, resembling District 23 instead. Inner laboratories feature dark metallic walls with orange highlights and Hatcheries where soldiers are cloned.",
+    "nestDescription": "R Corp. private military base with laboratories and Hatcheries for cloning soldiers.",
+    "backstreetsDescription": "Frequently works as commissioned mercenaries and private armies. Utilizes Singularity to create powerful armies for events such as the Smoke War.",
+    "singularity": "Classified",
+    "factions": [
+      "R Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "CAUTION: Patrol frequency elevated at night.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "R Corp. private military; Hatcheries",
+      "hazardLevel": "CAUTION"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 19,
+    "district": "District 19",
+    "wing": "S Corp.",
+    "letter": "S",
+    "quarter": "eastern",
+    "overview": "Owned by Salpippyeo Agroindustries. Home District of the League of Nine Littérateurs and the Blade Lineage Syndicate. Natives known for verbosity in speech. Ruled by feudal aristocracy with corrupt officials allowing violent Syndicates like Kurokumo Clan to take over territory.",
+    "nestDescription": "Feudal aristocracy with Korean-inspired Joseon-period architecture.",
+    "backstreetsDescription": "High emigration rate amidst turmoil. Blade of Clouds title for best swordsmen; Ch'unokkun faction of hunters under Royal Court command.",
+    "singularity": "Classified",
+    "factions": [
+      "S Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "WARNING: Air quality below safe thresholds in lower sectors.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "S Corp.; Korean-inspired architecture; Blade Lineage",
+      "hazardLevel": "WARNING"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 20,
+    "district": "District 20",
+    "wing": "T Corp.",
+    "letter": "T",
+    "quarter": "southern",
+    "overview": "An industrial, Victorian-styled metropolis stripped of color where time itself is taxed, bought, and accelerated for the wealthy. Controlled by T Corp. (TimeTrack Corporation). The entire District is washed over in a sepia filter draining colors. Citizens can buy colors back at a notable price.",
+    "nestDescription": "Victorian-styled metropolis with sepia filter. Time Collectors frequent Backstreets properties for Time Tax collection.",
+    "backstreetsDescription": "Citizens without sufficient time reserves operate at visibly reduced physical speeds. Twelve massive clocktowers keep track of actual time progress.",
+    "singularity": "TimeTrack (Time Collection & Dilation)",
+    "factions": [
+      "T Corp. Collectors",
+      "Yurodiviye",
+      "The Dead Rabbits"
+    ],
+    "lcbAppearance": "Canto VI: The Heartbreaking",
+    "advisory": "NOTICE: Citizens without sufficient time reserves operate at visibly reduced physical speeds.",
+    "keyDetails": {
+      "ring": "backstreets",
+      "notable": "TimeTrack; sepia filter; time taxation",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 3
+  },
+  {
+    "id": 21,
+    "district": "District 21",
+    "wing": "U Corp.",
+    "letter": "U",
+    "quarter": "southern",
+    "overview": "The southernmost District in the City, connected to The Great Lake. Within the lake are massive parasitic creatures known as Whales, along with 'The Five Calamities'. Backstreets sit across five colossal Portships, mobile collections of buildings attached via Singularity.",
+    "nestDescription": "Port District bordering the Great Lake with strict maritime laws.",
+    "backstreetsDescription": "Five colossal Portships including Marlin Portship. Twinhook Pirates hold tourists hostage. The Middle owns many properties via subsidiaries.",
+    "singularity": "Tuning Forks (Fusing & Separating Matter)",
+    "factions": [
+      "Twinhook Pirates",
+      "The Middle",
+      "Pequod Crew"
+    ],
+    "lcbAppearance": "Canto V: The Evil Defining",
+    "advisory": "EXTREME HAZARD: Never violate the rules of the Great Lake or provoke The Middle.",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "Great Lake; Portships; Tuning Forks",
+      "hazardLevel": "EXTREME HAZARD"
+    },
+    "spoilerLevel": 3
+  },
+  {
+    "id": 22,
+    "district": "District 22",
+    "wing": "V Corp.",
+    "letter": "V",
+    "quarter": "eastern",
+    "overview": "Shown briefly in Library of Ruina and prominently in Leviathan. Vergilius's Office was located here. During Library of Ruina events, 80,000 citizens of the District's Nest were killed in a Distortion Phenomenon event.",
+    "nestDescription": "Vergilius's Office location. 80,000 Nest citizens killed in Distortion Phenomenon.",
+    "backstreetsDescription": "District investing in hiring Fixers to gather intel about Distortions.",
+    "singularity": "Classified",
+    "factions": [
+      "V Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "NOTICE: All vessels must register with port authority.",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "V Corp.; Distortion Phenomenon site",
+      "hazardLevel": "NOTICE"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 23,
+    "district": "District 23",
+    "wing": "WARP Corp.",
+    "letter": "W",
+    "quarter": "western",
+    "overview": "One of the largest Districts in the City, located near the outskirts. Known for severe cannibalism among Backstreets residents. WARP Corp. serves as the City's main provider of fast, long-distance transportation with WARP Trains moving between stations in ten seconds.",
+    "nestDescription": "WARP Corp. headquarters and transportation hub.",
+    "backstreetsDescription": "Unique food culture revolving around human meat. Eight Chefs are respected by restauranteurs (though recently implied inactive).",
+    "singularity": "Classified",
+    "factions": [
+      "W Corp. Security"
+    ],
+    "lcbAppearance": "Mentioned",
+    "advisory": "CAUTION: Lake conditions change without warning.",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "WARP Corp.; WARP Trains; cannibalism reports",
+      "hazardLevel": "CAUTION"
+    },
+    "spoilerLevel": 1
+  },
+  {
+    "id": 24,
+    "district": "District 24",
+    "wing": "X Corp.",
+    "letter": "X",
+    "quarter": "western",
+    "overview": "Known for creating incredibly durable metals. Manages alloy excavation sites called 'hellholes' home to various monsters. Items in hellholes are implied to be fully formed as-is, such as excavating a fully built microwave.",
+    "nestDescription": "Alloy excavation sites and metal production.",
+    "backstreetsDescription": "Hellholes - excavation sites home to monsters where residents sometimes get trapped while scavenging.",
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "lcbAppearance": "Classified",
+    "advisory": "REDACTED",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "X Corp.; durable metals; hellholes",
+      "hazardLevel": "REDACTED"
+    },
+    "spoilerLevel": 3
+  },
+  {
+    "id": 25,
+    "district": "District 25",
+    "wing": "Y Corp.",
+    "letter": "Y",
+    "quarter": "northern",
+    "overview": "The northernmost District in the City, also the coldest. Backstreets are the hometown of Rodion and Sonya. The Yurodiviye Syndicate was founded here in response to wealth disparity between Nest and Backstreets.",
+    "nestDescription": "Coldest District; northernmost location.",
+    "backstreetsDescription": "Chilly, derelict streets where garbage and snow piles up. The Middle holds great power over the Backstreets.",
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "lcbAppearance": "Classified",
+    "advisory": "REDACTED",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "Y Corp.; coldest District; Yurodiviye origin",
+      "hazardLevel": "REDACTED"
+    },
+    "spoilerLevel": 3
+  },
+  {
+    "id": 26,
+    "district": "District 26",
+    "wing": "Z Corp.",
+    "letter": "Z",
+    "quarter": "unknown",
+    "overview": "Remains largely a mystery, absent on any maps of the City and occasionally left out of discussions. Known to have a Nest and be managed by a Wing, but nothing else is known about the District or its Wing.",
+    "nestDescription": "Unknown.",
+    "backstreetsDescription": "Unknown.",
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "lcbAppearance": "Classified",
+    "advisory": "REDACTED",
+    "keyDetails": {
+      "ring": "outskirts",
+      "notable": "Mystery District; not on any maps",
+      "hazardLevel": "REDACTED"
+    },
+    "spoilerLevel": 3
+  }
+]

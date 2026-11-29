@@ -1,0 +1,511 @@
+[
+  {
+    "id": 1,
+    "district": "District 1",
+    "wing": "A Corp.",
+    "status": "known",
+    "canto": "Mentioned (The Head)",
+    "spoilerLevel": 1,
+    "singularity": "Classified (Arbiters & Beholders)",
+    "factions": [
+      "The Head",
+      "Arbiters",
+      "Beholders"
+    ],
+    "summary": "The central governing authority of The City. Enforces universal City Taboos such as the ban on artificial intelligence and firearm manufacturing laws.",
+    "advisory": "EXTREME HAZARD: Violation of Head Taboos results in immediate Arbiter deployment.",
+    "lcbStopOrder": null,
+    "cx": 0,
+    "cy": 0,
+    "ring": "center",
+    "angle": 270
+  },
+  {
+    "id": 2,
+    "district": "District 2",
+    "wing": "B Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "B Corp. Security",
+      "The Head"
+    ],
+    "summary": "One of the Wings bordering the central core. Little is publicly disclosed about its Singularity.",
+    "advisory": "RESTRICTED: Access requires Head-level clearance.",
+    "lcbStopOrder": null,
+    "cx": -25.6,
+    "cy": 89.6,
+    "ring": "nest",
+    "angle": 105.9
+  },
+  {
+    "id": 3,
+    "district": "District 3",
+    "wing": "C Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "C Corp. Security",
+      "The Head"
+    ],
+    "summary": "One of the Wings bordering the central core. Heavily monitored by the Head's Arbiters.",
+    "advisory": "RESTRICTED: Unauthorized entry prohibited.",
+    "lcbStopOrder": null,
+    "cx": 106.4,
+    "cy": 44.2,
+    "ring": "nest",
+    "angle": 22.6
+  },
+  {
+    "id": 4,
+    "district": "District 4",
+    "wing": "D Corp.",
+    "status": "visited",
+    "canto": "Canto I: The Outcast",
+    "spoilerLevel": 1,
+    "singularity": "Unknown",
+    "factions": [
+      "LCB",
+      "Old G Corp. Veterans",
+      "Hermann's Group"
+    ],
+    "summary": "A devastated, war-torn district housing a ruined Lobotomy Corporation branch. Site of Dante's initial awakening and the recruitment of the twelve Sinners.",
+    "advisory": "CAUTION: Heavy structural instability and lingering Abnormality activity underground.",
+    "lcbStopOrder": 1,
+    "cx": 92.3,
+    "cy": -79.8,
+    "ring": "nest",
+    "angle": 319.1
+  },
+  {
+    "id": 5,
+    "district": "District 5",
+    "wing": "E Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "E Corp. Security"
+    ],
+    "summary": "An industrial Wing situated in the outer ring. Production quotas are strictly enforced.",
+    "advisory": "NOTICE: Shift schedules are mandatory. Tardiness is penalized.",
+    "lcbStopOrder": null,
+    "cx": -45,
+    "cy": -115.5,
+    "ring": "nest",
+    "angle": 248.7
+  },
+  {
+    "id": 6,
+    "district": "District 6",
+    "wing": "F Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "F Corp. Security"
+    ],
+    "summary": "Outer-ring district known for automated manufacturing plants.",
+    "advisory": "CAUTION: Automated defense turrets active after hours.",
+    "lcbStopOrder": null,
+    "cx": -177.7,
+    "cy": 25.4,
+    "ring": "backstreets",
+    "angle": 171.9
+  },
+  {
+    "id": 7,
+    "district": "District 7",
+    "wing": "G Corp.",
+    "status": "known",
+    "canto": "Mentioned (Roland's Backstory)",
+    "spoilerLevel": 2,
+    "singularity": "Classified",
+    "factions": [
+      "Old G Corp. Veterans"
+    ],
+    "summary": "Former home of Roland, the Iron Fairy. Site of the infamous massacre that shattered the old G Corp. Security forces.",
+    "advisory": "WARNING: Area associated with high-casualty historical incidents.",
+    "lcbStopOrder": null,
+    "cx": -57.1,
+    "cy": 178.1,
+    "ring": "backstreets",
+    "angle": 107.8
+  },
+  {
+    "id": 8,
+    "district": "District 8",
+    "wing": "H Corp.",
+    "status": "known",
+    "canto": "Mentioned (LCB Route)",
+    "spoilerLevel": 1,
+    "singularity": "Unknown",
+    "factions": [
+      "LCB"
+    ],
+    "summary": "Final LCB Bus route stop before returning to the City outskirts. Calm by comparison to the inner districts.",
+    "advisory": "NOTICE: Bus terminal only. Disembark at your own risk.",
+    "lcbStopOrder": 7,
+    "cx": 146.6,
+    "cy": 137,
+    "ring": "backstreets",
+    "angle": 43.1
+  },
+  {
+    "id": 9,
+    "district": "District 9",
+    "wing": "I Corp.",
+    "status": "classified",
+    "canto": "Classified",
+    "spoilerLevel": 3,
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "summary": "REDACTED",
+    "advisory": "REDACTED",
+    "lcbStopOrder": null,
+    "cx": 210,
+    "cy": -8.6,
+    "ring": "backstreets",
+    "angle": 357.7
+  },
+  {
+    "id": 10,
+    "district": "District 10",
+    "wing": "J Corp.",
+    "status": "visited",
+    "canto": "Canto II: The Unloving",
+    "spoilerLevel": 1,
+    "singularity": "Conceptual Locking / Wishpower Extraction",
+    "factions": [
+      "Tingtang Gang",
+      "Tieqiu Crew",
+      "Yurodiviye"
+    ],
+    "summary": "A neon-lit district dominated by underground casinos, pawnshops, and luck-harvesting economies.",
+    "advisory": "NOTICE: Avoid high-stakes wagering in Backstreets parlors; probability manipulation is common.",
+    "lcbStopOrder": 2,
+    "cx": 145.3,
+    "cy": -157.1,
+    "ring": "backstreets",
+    "angle": 312.8
+  },
+  {
+    "id": 11,
+    "district": "District 11",
+    "wing": "K Corp.",
+    "status": "visited",
+    "canto": "Canto III & Canto IV",
+    "spoilerLevel": 2,
+    "singularity": "HP Ampules / Nanobot Regeneration",
+    "factions": [
+      "K Corp. Security",
+      "N Corp. Inquisition",
+      "Technology Liberation Alliance"
+    ],
+    "summary": "Famous for miraculous regeneration ampules capable of restoring fatal wounds in seconds, tightly controlled by strict checkpoint borders.",
+    "advisory": "WARNING: All visual recording devices are strictly monitored. Do not document Singularity production.",
+    "lcbStopOrder": 3,
+    "cx": -14.6,
+    "cy": -210.5,
+    "ring": "backstreets",
+    "angle": 266
+  },
+  {
+    "id": 12,
+    "district": "District 12",
+    "wing": "L Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "L Corp. Security"
+    ],
+    "summary": "Quiet residential Wing on the outer edge of the Backstreets ring.",
+    "advisory": "NOTICE: Curfew enforced from 22:00 to 05:00.",
+    "lcbStopOrder": null,
+    "cx": -147,
+    "cy": -149.4,
+    "ring": "backstreets",
+    "angle": 225.5
+  },
+  {
+    "id": 13,
+    "district": "District 13",
+    "wing": "M Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "M Corp. Security"
+    ],
+    "summary": "Industrial-agricultural district supplying food to the inner rings.",
+    "advisory": "CAUTION: Automated harvest machinery operates at night.",
+    "lcbStopOrder": null,
+    "cx": -274.5,
+    "cy": 14,
+    "ring": "outskirts",
+    "angle": 177.1
+  },
+  {
+    "id": 14,
+    "district": "District 14",
+    "wing": "N Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 2,
+    "singularity": "Faith / Religious Doctrine",
+    "factions": [
+      "N Corp. Inquisition",
+      "Technology Liberation Alliance"
+    ],
+    "summary": "Theocratic Wing governing faith-based Singularity. Home of the N Corp. Inquisition.",
+    "advisory": "WARNING: Heresy is punishable by Inquisition tribunal.",
+    "lcbStopOrder": null,
+    "cx": -204,
+    "cy": 194.4,
+    "ring": "outskirts",
+    "angle": 136.4
+  },
+  {
+    "id": 15,
+    "district": "District 15",
+    "wing": "O Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "O Corp. Security"
+    ],
+    "summary": "Outer-nest district focused on logistics and transport hubs.",
+    "advisory": "NOTICE: Cargo transit priority lanes active.",
+    "lcbStopOrder": null,
+    "cx": -52.6,
+    "cy": 273.2,
+    "ring": "outskirts",
+    "angle": 100.9
+  },
+  {
+    "id": 16,
+    "district": "District 16",
+    "wing": "P Corp.",
+    "status": "known",
+    "canto": "Mentioned (LCB Route)",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "P Corp. Security"
+    ],
+    "summary": "LCB Bus route stop near the edge of the Nest. Quiet, orderly residential sector.",
+    "advisory": "NOTICE: Bus terminal only. Disembark at your own risk.",
+    "lcbStopOrder": 6,
+    "cx": 94.6,
+    "cy": 264.4,
+    "ring": "outskirts",
+    "angle": 70.3
+  },
+  {
+    "id": 17,
+    "district": "District 17",
+    "wing": "Q Corp.",
+    "status": "classified",
+    "canto": "Classified",
+    "spoilerLevel": 3,
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "summary": "REDACTED",
+    "advisory": "REDACTED",
+    "lcbStopOrder": null,
+    "cx": 251.1,
+    "cy": 150.4,
+    "ring": "outskirts",
+    "angle": 30.9
+  },
+  {
+    "id": 18,
+    "district": "District 18",
+    "wing": "R Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "R Corp. Security"
+    ],
+    "summary": "Border district between Nest and Backstreets rings.",
+    "advisory": "CAUTION: Patrol frequency elevated at night.",
+    "lcbStopOrder": null,
+    "cx": 291.6,
+    "cy": -66.2,
+    "ring": "outskirts",
+    "angle": 347.2
+  },
+  {
+    "id": 19,
+    "district": "District 19",
+    "wing": "S Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "S Corp. Security"
+    ],
+    "summary": "Industrial district housing waste processing facilities.",
+    "advisory": "WARNING: Air quality below safe thresholds in lower sectors.",
+    "lcbStopOrder": null,
+    "cx": 224.8,
+    "cy": -204.6,
+    "ring": "outskirts",
+    "angle": 317.7
+  },
+  {
+    "id": 20,
+    "district": "District 20",
+    "wing": "T Corp.",
+    "status": "visited",
+    "canto": "Canto VI: The Heartbreaking",
+    "spoilerLevel": 3,
+    "singularity": "TimeTrack (Time Collection & Dilation)",
+    "factions": [
+      "T Corp. Collectors",
+      "Yurodiviye",
+      "The Dead Rabbits"
+    ],
+    "summary": "An industrial, Victorian-styled metropolis stripped of color where time itself is taxed, bought, and accelerated for the wealthy.",
+    "advisory": "NOTICE: Citizens without sufficient time reserves operate at visibly reduced physical speeds.",
+    "lcbStopOrder": 5,
+    "cx": 102.9,
+    "cy": -274.1,
+    "ring": "outskirts",
+    "angle": 290.6
+  },
+  {
+    "id": 21,
+    "district": "District 21",
+    "wing": "U Corp.",
+    "status": "visited",
+    "canto": "Canto V: The Evil Defining",
+    "spoilerLevel": 3,
+    "singularity": "Tuning Forks (Fusing & Separating Matter)",
+    "factions": [
+      "Twinhook Pirates",
+      "The Middle",
+      "Pequod Crew"
+    ],
+    "summary": "A sprawling port district bordering the Great Lake, governed by strict maritime laws and shifting wave calamities.",
+    "advisory": "EXTREME HAZARD: Never violate the rules of the Great Lake or provoke The Middle.",
+    "lcbStopOrder": 4,
+    "cx": -70.7,
+    "cy": -285.2,
+    "ring": "outskirts",
+    "angle": 256.1
+  },
+  {
+    "id": 22,
+    "district": "District 22",
+    "wing": "V Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "V Corp. Security"
+    ],
+    "summary": "Lake-bordering district handling maritime trade and shipping manifests.",
+    "advisory": "NOTICE: All vessels must register with port authority.",
+    "lcbStopOrder": null,
+    "cx": -237.5,
+    "cy": -169.7,
+    "ring": "outskirts",
+    "angle": 215.5
+  },
+  {
+    "id": 23,
+    "district": "District 23",
+    "wing": "W Corp.",
+    "status": "known",
+    "canto": "Mentioned",
+    "spoilerLevel": 1,
+    "singularity": "Classified",
+    "factions": [
+      "W Corp. Security"
+    ],
+    "summary": "Fishing and aquaculture district on the Great Lake shore.",
+    "advisory": "CAUTION: Lake conditions change without warning.",
+    "lcbStopOrder": null,
+    "cx": -298,
+    "cy": 15.1,
+    "ring": "outskirts",
+    "angle": 177.1
+  },
+  {
+    "id": 24,
+    "district": "District 24",
+    "wing": "X Corp.",
+    "status": "classified",
+    "canto": "Classified",
+    "spoilerLevel": 3,
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "summary": "REDACTED",
+    "advisory": "REDACTED",
+    "lcbStopOrder": null,
+    "cx": -259.7,
+    "cy": 157.6,
+    "ring": "outskirts",
+    "angle": 148.7
+  },
+  {
+    "id": 25,
+    "district": "District 25",
+    "wing": "Y Corp.",
+    "status": "classified",
+    "canto": "Classified",
+    "spoilerLevel": 3,
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "summary": "REDACTED",
+    "advisory": "REDACTED",
+    "lcbStopOrder": null,
+    "cx": -110,
+    "cy": 277.2,
+    "ring": "outskirts",
+    "angle": 111.6
+  },
+  {
+    "id": 26,
+    "district": "District 26",
+    "wing": "Z Corp.",
+    "status": "classified",
+    "canto": "Classified",
+    "spoilerLevel": 3,
+    "singularity": "REDACTED",
+    "factions": [
+      "REDACTED"
+    ],
+    "summary": "REDACTED",
+    "advisory": "REDACTED",
+    "lcbStopOrder": null,
+    "cx": -173.6,
+    "cy": -206.8,
+    "ring": "outskirts",
+    "angle": 230
+  }
+]

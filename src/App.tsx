@@ -1,5 +1,4 @@
-import { useCallback, useState } from 'react'
-import { ChainLoader } from './components/ChainLoader'
+import { useCallback, useEffect, useState } from 'react'
 import { ThreeMap } from './components/ThreeMap'
 import { DossierPanel } from './components/DossierPanel'
 import { DistrictDetail } from './components/DistrictDetail'
@@ -14,8 +13,9 @@ function App() {
   const [selectedDistrictId, setSelectedDistrictId] = useState<number | null>(null)
   const [view, setView] = useState<View>('map')
 
-  const handleBootComplete = useCallback(() => {
-    setTimeout(() => setBootOverlayVisible(false), 300)
+  useEffect(() => {
+    const t = setTimeout(() => setBootOverlayVisible(false), 800)
+    return () => clearTimeout(t)
   }, [])
 
   const selectedLore = districtLore.find((d) => d.id === selectedDistrictId) ?? null
@@ -34,7 +34,17 @@ function App() {
       <div className="noise-overlay" />
       <div className="coord-grid" />
 
-      <ChainLoader onComplete={handleBootComplete} />
+      <div
+        className={`fixed inset-0 z-50 bg-[#0d0505] flex flex-col items-center justify-center transition-opacity duration-300 ${
+          bootOverlayVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col items-center justify-center gap-4">
+          <div className="font-mono text-[10px] text-ash tracking-widest uppercase">lcd intranet // boot sequence</div>
+          <div className="h-px w-24 bg-gold" />
+          <div className="font-display text-xs text-gold tracking-widest">INITIALIZING NAVIGATION TERMINAL</div>
+        </div>
+      </div>
 
       {/* Title top-left */}
       <header className="absolute top-0 left-0 z-30 flex flex-col gap-1 px-5 py-4 corner-bracket-red tl pointer-events-none">

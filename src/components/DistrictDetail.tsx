@@ -1,38 +1,15 @@
-import { useState, useRef } from 'react'
+import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import type { DistrictImage, DistrictLore } from '@/types'
 import DistrictSeal from './DistrictSeal'
+import { WikiImage } from './WikiImage'
 
 gsap.registerPlugin()
 
 interface DistrictDetailProps {
   district: DistrictLore
   onClose: () => void
-}
-
-function WikiImage({ src, caption }: { src: string; caption: string }) {
-  const [errored, setErrored] = useState(false)
-  return (
-    <figure className="relative w-full aspect-video rounded border border-line/30 overflow-hidden bg-[#0d0505]">
-      {errored ? (
-        <div className="flex flex-col items-center justify-center h-full p-4">
-          <span className="font-mono text-[10px] text-ash mb-2">IMAGE UNAVAILABLE</span>
-          <span className="font-mono text-[10px] text-ash/60">{caption}</span>
-        </div>
-      ) : (
-        <img
-          src={src}
-          alt={caption}
-          className="w-full h-full object-cover"
-          onError={() => setErrored(true)}
-        />
-      )}
-      <figcaption className="absolute bottom-0 left-0 right-0 p-2 bg-[#0d0505]/90 backdrop-blur text-[10px] text-ash font-mono text-center">
-        {caption}
-      </figcaption>
-    </figure>
-  )
 }
 
 export function DistrictDetail({ district, onClose }: DistrictDetailProps) {
@@ -110,19 +87,26 @@ export function DistrictDetail({ district, onClose }: DistrictDetailProps) {
             <div className="w-px h-4 bg-gold" />
             <h3 className="font-display text-sm text-gold uppercase tracking-wider">DISTRICT GALLERY</h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {images.length > 0 ? (
-              images.map((img: DistrictImage, i: number) => (
-                <WikiImage key={i} src={img.url} caption={img.caption} />
-              ))
-            ) : (
-              <DistrictSeal
-                letter={district.letter}
-                ring={district.keyDetails.ring}
-                hazardLevel={district.keyDetails.hazardLevel}
-              />
-            )}
-          </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {images.length > 0 ? (
+                images.map((img: DistrictImage, i: number) => (
+                  <WikiImage
+                    key={i}
+                    src={img.url}
+                    caption={img.caption}
+                    letter={district.letter}
+                    ring={district.keyDetails.ring}
+                    hazardLevel={district.keyDetails.hazardLevel}
+                  />
+                ))
+              ) : (
+                <DistrictSeal
+                  letter={district.letter}
+                  ring={district.keyDetails.ring}
+                  hazardLevel={district.keyDetails.hazardLevel}
+                />
+              )}
+            </div>
         </div>
 
         {/* Key details chips */}

@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import type { DistrictLore } from '@/types'
 import DistrictSeal from './DistrictSeal'
+import { WikiImage } from './WikiImage'
 
 type Shield = 1 | 2 | 3
 
@@ -187,22 +188,14 @@ export function DossierPanel({ district, spoilerLevel, onClose, onEnterDistrict 
                 <div className="font-mono text-[10px] text-ash uppercase tracking-wider mb-2">DISTRICT GALLERY</div>
                 <div className="grid grid-cols-2 gap-2">
                   {district.images.map((img, i) => (
-                    <figure
+                    <WikiImage
                       key={i}
-                      className="relative w-full aspect-[4/3] rounded border border-line/30 overflow-hidden bg-[#0a0a0b]"
-                    >
-                      <img
-                        src={img.url}
-                        alt={img.caption}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none'
-                        }}
-                      />
-                      <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-[#0d0505]/90 backdrop-blur text-[9px] text-ash font-mono text-center">
-                        {img.caption}
-                      </figcaption>
-                    </figure>
+                      src={img.url}
+                      caption={img.caption}
+                      letter={district.letter}
+                      ring={district.keyDetails.ring}
+                      hazardLevel={district.keyDetails.hazardLevel}
+                    />
                   ))}
                 </div>
               </div>

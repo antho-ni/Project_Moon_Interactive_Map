@@ -515,6 +515,26 @@
     border-radius: 1px;
   }
 
+  .detail-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.12rem 0.45rem;
+    border: 1px solid rgba(165, 138, 141, 0.25);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-ash);
+    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    margin: 0 0.15rem 0.15rem 0;
+  }
+  .detail-chip-label {
+    color: var(--color-ash);
+  }
+  .detail-chip-value {
+    color: var(--color-offwhite);
+  }
+
   .dossier-scroll::-webkit-scrollbar {
     width: 3px;
   }

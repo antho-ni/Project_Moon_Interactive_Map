@@ -16,6 +16,11 @@ export interface District {
   angle: number
 }
 
+export interface DistrictImage {
+  url: string
+  caption: string
+}
+
 export interface DistrictLore {
   id: number
   district: string
@@ -35,4 +40,5 @@ export interface DistrictLore {
     notable: string
     hazardLevel: string
   }
+  images?: DistrictImage[]
 }

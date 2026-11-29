@@ -21,7 +21,8 @@
       "notable": "Central governing authority; home of The Head",
       "hazardLevel": "EXTREME"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 2,
@@ -44,7 +45,8 @@
       "notable": "Wing bordering the central core",
       "hazardLevel": "RESTRICTED"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 3,
@@ -67,7 +69,8 @@
       "notable": "Wing bordering the central core",
       "hazardLevel": "RESTRICTED"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 4,
@@ -91,7 +94,21 @@
       "notable": "LCB origin site; ruined Lobotomy Corporation branch",
       "hazardLevel": "CAUTION"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": [
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/6/65/Limbus-CG-District4Backstreets.webp/120px-Limbus-CG-District4Backstreets.webp.png",
+        "caption": "District 4 Backstreets"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/b/bb/Limbus-CG-DarkForest.webp/120px-Limbus-CG-DarkForest.webp.png",
+        "caption": "The Dark Forest"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/e/e6/Limbus-CG-District4LCBranch.webp/120px-Limbus-CG-District4LCBranch.webp.png",
+        "caption": "LC Branch D-02 Entrance"
+      }
+    ]
   },
   {
     "id": 5,
@@ -113,7 +130,8 @@
       "notable": "Industrial production with strict quotas",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 6,
@@ -135,7 +153,8 @@
       "notable": "Automated manufacturing",
       "hazardLevel": "CAUTION"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 7,
@@ -157,7 +176,8 @@
       "notable": "Roland's home; site of G Corp. massacre",
       "hazardLevel": "WARNING"
     },
-    "spoilerLevel": 2
+    "spoilerLevel": 2,
+    "images": []
   },
   {
     "id": 8,
@@ -179,7 +199,8 @@
       "notable": "Hongyuan Complex; crimson-roofed pagoda",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 9,
@@ -201,7 +222,8 @@
       "notable": "Streets of Music; Pianist Distortion case",
       "hazardLevel": "REDACTED"
     },
-    "spoilerLevel": 3
+    "spoilerLevel": 3,
+    "images": []
   },
   {
     "id": 10,
@@ -225,7 +247,21 @@
       "notable": "Nest of Gambling; Fortune Wheels",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": [
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/d/d2/Limbus-CG-CantoII-CasinoFar.webp/400px-Limbus-CG-CantoII-CasinoFar.webp.png",
+        "caption": "Casino at a distance"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/a/a5/Limbus-CG-CantoII-CasinoEntrance.webp/400px-Limbus-CG-CantoII-CasinoEntrance.webp.png",
+        "caption": "Casino Entrance"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/a/ac/Limbus-CantoII-Casino.webp/400px-Limbus-CantoII-Casino.webp.png",
+        "caption": "Casino"
+      }
+    ]
   },
   {
     "id": 11,
@@ -249,7 +285,41 @@
       "notable": "HP Ampule production; futuristic technology",
       "hazardLevel": "WARNING"
     },
-    "spoilerLevel": 2
+    "spoilerLevel": 2,
+    "images": [
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/2/27/Limbus-CG-CantoIII-KCorpCheckpoint.webp/400px-Limbus-CG-CantoIII-KCorpCheckpoint.webp.png",
+        "caption": "Immigration Checkpoint"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/9/9a/DD-23.webp/400px-DD-23.webp.png",
+        "caption": "Quercus Village"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/e/e4/Limbus-CG-CantoIV-Bull.webp/400px-Limbus-CG-CantoIV-Bull.webp.png",
+        "caption": "Brazen Bull"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/a/a6/Limbus-CG-CantoIV-Drones.webp/400px-Limbus-CG-CantoIV-Drones.webp.png",
+        "caption": "K Corp. Drones"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/8/87/Limbus-CG-HC-District11Nest.webp/400px-Limbus-CG-HC-District11Nest.webp.png",
+        "caption": "Nest Alley"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/d/d8/Limbus-CG-CantoIII-CalwPath.webp/400px-Limbus-CG-CantoIII-CalwPath.webp.png",
+        "caption": "Path to Calw"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/f/fe/Limbus-CG-HC-Bodhisattva.webp/400px-Limbus-CG-HC-Bodhisattva.webp.png",
+        "caption": "Bodhisattva Chicken"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/7/77/Limbus-CG-HC-EunbungsOutside.webp/400px-Limbus-CG-HC-EunbungsOutside.webp.png",
+        "caption": "Eunbong's Bar & Fryers"
+      }
+    ]
   },
   {
     "id": 12,
@@ -271,7 +341,8 @@
       "notable": "Former Lobotomy Corporation site; The Library",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 13,
@@ -293,7 +364,8 @@
       "notable": "MDM Entreprise; Moonlight Stones production",
       "hazardLevel": "REDACTED"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 14,
@@ -316,7 +388,8 @@
       "notable": "Nagel und Hammer; human experience focus",
       "hazardLevel": "WARNING"
     },
-    "spoilerLevel": 2
+    "spoilerLevel": 2,
+    "images": []
   },
   {
     "id": 15,
@@ -338,7 +411,8 @@
       "notable": "Logistics and transport hubs",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 16,
@@ -360,7 +434,8 @@
       "notable": "P Corp.; La Manchaland blood amusement park",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 17,
@@ -382,7 +457,8 @@
       "notable": "Q Corp.; cursed glyph talismans",
       "hazardLevel": "REDACTED"
     },
-    "spoilerLevel": 3
+    "spoilerLevel": 3,
+    "images": []
   },
   {
     "id": 18,
@@ -404,7 +480,8 @@
       "notable": "R Corp. private military; Hatcheries",
       "hazardLevel": "CAUTION"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 19,
@@ -426,7 +503,8 @@
       "notable": "S Corp.; Korean-inspired architecture; Blade Lineage",
       "hazardLevel": "WARNING"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 20,
@@ -450,7 +528,49 @@
       "notable": "TimeTrack; sepia filter; time taxation",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 3
+    "spoilerLevel": 3,
+    "images": [
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/1/1a/Limbus-CG-TCorpFront.webp/400px-Limbus-CG-TCorpFront.webp.png",
+        "caption": "T Corp Building Front"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/9/9d/Limbus-CG-TCorpOffice.webp/400px-Limbus-CG-TCorpOffice.webp.png",
+        "caption": "Time Collections Office"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/4/40/Limbus-CG-WutheringHeights.webp/400px-Limbus-CG-WutheringHeights.webp.png",
+        "caption": "Wuthering Heights"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/5/50/Limbus-CG-District20Factory.webp/400px-Limbus-CG-District20Factory.webp.png",
+        "caption": "Bumble's Factory"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/6/60/Limbus-CG-District20Clocktower.webp/400px-Limbus-CG-District20Clocktower.webp.png",
+        "caption": "Clocktower"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/d/df/Limbus-CG-District20Hideout.webp/400px-Limbus-CG-District20Hideout.webp.png",
+        "caption": "Yurodivy Hideout"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/7/7a/Limbus-CG-WARP-TPlatform.webp/400px-Limbus-CG-WARP-TPlatform.webp.png",
+        "caption": "WARP Train Platform"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/8/8b/Limbus-CG-CantoIV-NestTRoads.webp/400px-Limbus-CG-CantoIV-NestTRoads.webp.png",
+        "caption": "T Corp Nest"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/3/3a/Limbus-CG-District20HideoutStreet.webp/400px-Limbus-CG-District20HideoutStreet.webp.png",
+        "caption": "Hideout Street"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/1/1e/Limbus-CG-District20Nest.webp/400px-Limbus-CG-District20Nest.webp.png",
+        "caption": "Nest"
+      }
+    ]
   },
   {
     "id": 21,
@@ -474,7 +594,25 @@
       "notable": "Great Lake; Portships; Tuning Forks",
       "hazardLevel": "EXTREME HAZARD"
     },
-    "spoilerLevel": 3
+    "spoilerLevel": 3,
+    "images": [
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/8/8a/Limbus-CG-SEA-Backstreets.webp/400px-Limbus-CG-SEA-Backstreets.webp.png",
+        "caption": "Backstreets / Nest Divide"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/e/ed/Limbus-CG-SEA-Shore.webp/400px-Limbus-CG-SEA-Shore.webp.png",
+        "caption": "Shore"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/2/22/Limbus-CG-SEA-Shore-2.webp/400px-Limbus-CG-SEA-Shore-2.webp.png",
+        "caption": "Shore"
+      },
+      {
+        "url": "https://static.wikitide.net/projectmoonwiki/thumb/1/11/Limbus-CG-SEA-Shore-3.webp/400px-Limbus-CG-SEA-Shore-3.webp.png",
+        "caption": "Shore"
+      }
+    ]
   },
   {
     "id": 22,
@@ -496,7 +634,8 @@
       "notable": "V Corp.; Distortion Phenomenon site",
       "hazardLevel": "NOTICE"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 23,
@@ -518,7 +657,8 @@
       "notable": "WARP Corp.; WARP Trains; cannibalism reports",
       "hazardLevel": "CAUTION"
     },
-    "spoilerLevel": 1
+    "spoilerLevel": 1,
+    "images": []
   },
   {
     "id": 24,
@@ -540,7 +680,8 @@
       "notable": "X Corp.; durable metals; hellholes",
       "hazardLevel": "REDACTED"
     },
-    "spoilerLevel": 3
+    "spoilerLevel": 3,
+    "images": []
   },
   {
     "id": 25,
@@ -562,7 +703,8 @@
       "notable": "Y Corp.; coldest District; Yurodiviye origin",
       "hazardLevel": "REDACTED"
     },
-    "spoilerLevel": 3
+    "spoilerLevel": 3,
+    "images": []
   },
   {
     "id": 26,
@@ -584,6 +726,7 @@
       "notable": "Mystery District; not on any maps",
       "hazardLevel": "REDACTED"
     },
-    "spoilerLevel": 3
+    "spoilerLevel": 3,
+    "images": []
   }
 ]

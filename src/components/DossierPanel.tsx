@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import type { DistrictLore } from '@/types'
+import DistrictSeal from './DistrictSeal'
 
 type Shield = 1 | 2 | 3
 
@@ -180,6 +181,43 @@ export function DossierPanel({ district, spoilerLevel, onClose, onEnterDistrict 
               <div className="font-mono text-[10px] text-ash uppercase tracking-wider mb-1.5">SUMMARY</div>
               <RedactedBlock text={district.overview} level={district.spoilerLevel} shield={spoilerLevel} />
             </div>
+
+            {district.images && district.images.length > 0 ? (
+              <div className="dossier-reveal mb-5 space-y-2">
+                <div className="font-mono text-[10px] text-ash uppercase tracking-wider mb-2">DISTRICT GALLERY</div>
+                <div className="grid grid-cols-2 gap-2">
+                  {district.images.map((img, i) => (
+                    <figure
+                      key={i}
+                      className="relative w-full aspect-[4/3] rounded border border-line/30 overflow-hidden bg-[#0a0a0b]"
+                    >
+                      <img
+                        src={img.url}
+                        alt={img.caption}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none'
+                        }}
+                      />
+                      <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-[#0d0505]/90 backdrop-blur text-[9px] text-ash font-mono text-center">
+                        {img.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="dossier-reveal mb-5 space-y-2">
+                <div className="font-mono text-[10px] text-ash uppercase tracking-wider mb-2">DISTRICT GALLERY</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <DistrictSeal
+                    letter={district.letter}
+                    ring={district.keyDetails.ring}
+                    hazardLevel={district.keyDetails.hazardLevel}
+                  />
+                </div>
+              </div>
+            )}
 
             <div className="dossier-reveal mb-5">
               <div className="font-mono text-[10px] text-ash uppercase tracking-wider mb-1.5">LIMBUS COMPANY APPEARANCE</div>

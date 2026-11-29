@@ -9,52 +9,52 @@ function DistrictSeal({ letter, ring, hazardLevel }: { letter: string; ring: str
     canvas.width = 200
     canvas.height = 200
     const ctx = canvas.getContext('2d')!
-    
-    // Ring colors
+
+    // Ring colors — gold/crimson based
     const ringColors: Record<string, string> = {
-      core: '#ff3b3b',
-      nest: '#ff6b6b',
-      backstreets: '#ff9a9a',
-      outskirts: '#ff4a4a',
+      core: '#d4af37',
+      nest: '#c09a2b',
+      backstreets: '#b38c26',
+      outskirts: '#a82a30',
     }
-    const sealColor = ringColors[ring] || '#ff3b3b'
+    const sealColor = ringColors[ring] || '#d4af37'
 
     // Outer seal circle
-    ctx.fillStyle = '#0d0505'
+    ctx.fillStyle = '#0a0a0a'
     ctx.fillRect(0, 0, 200, 200)
-    
+
     // Seal border ring
     ctx.beginPath()
     ctx.arc(100, 100, 85, 0, Math.PI * 2)
     ctx.fillStyle = sealColor
     ctx.fill()
-    ctx.strokeStyle = '#ff3b3b'
+    ctx.strokeStyle = '#d4af37'
     ctx.lineWidth = 4
     ctx.stroke()
-    
+
     // Inner circle
     ctx.beginPath()
     ctx.arc(100, 100, 60, 0, Math.PI * 2)
-    ctx.fillStyle = '#0d0505'
+    ctx.fillStyle = '#0a0a0a'
     ctx.fill()
-    
+
     // District letter
     ctx.fillStyle = sealColor
-    ctx.font = 'bold 64px "Bebas Neue", sans-serif'
+    ctx.font = 'bold 64px "Cinzel", serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText(letter, 100, 100)
 
     // Hazard level small text
-    ctx.fillStyle = '#ff3b3b'
-    ctx.font = '10px "IBM Plex Mono", monospace'
+    ctx.fillStyle = '#d62828'
+    ctx.font = '10px "JetBrains Mono", ui-monospace, monospace'
     ctx.fillText(hazardLevel.toUpperCase(), 100, 175)
 
     return canvas.toDataURL()
   }
 
   return (
-    <figure className="relative w-full aspect-video rounded border border-line/30 overflow-hidden bg-[#0d0505]">
+    <figure className="relative w-full aspect-video rounded border border-line/30 overflow-hidden bg-obsidian">
       {errored ? (
         <div className="flex flex-col items-center justify-center h-full p-4">
           <span className="font-mono text-[10px] text-ash mb-2">SEAL UNAVAILABLE</span>
@@ -67,7 +67,7 @@ function DistrictSeal({ letter, ring, hazardLevel }: { letter: string; ring: str
           onError={() => setErrored(true)}
         />
       )}
-      <figcaption className="absolute bottom-0 left-0 right-0 p-2 bg-[#0d0505]/90 backdrop-blur text-[10px] text-ash font-mono text-center">
+      <figcaption className="absolute bottom-0 left-0 right-0 p-2 bg-obsidian/90 backdrop-blur text-[10px] text-ash font-mono text-center">
         DISTRICT SEAL — {letter}
       </figcaption>
     </figure>

@@ -224,7 +224,7 @@ export function DossierPanel({ district, spoilerLevel, onClose, onEnterDistrict 
                   {district.sinners.map((sinner) => (
                     <figure key={sinner.id} className="relative w-full aspect-video rounded border border-line/30 overflow-hidden bg-[#0a0a0b] flex items-center justify-center">
                       <span className="font-mono text-[10px] text-gold text-center p-2">{sinner.name}</span>
-                      <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-[#0d0505]/90 backdrop-blur text-[9px] text-ash font-mono text-center">
+                      <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-obsidian/90 backdrop-blur text-[9px] text-ash font-mono text-center">
                         {sinner.affiliation || ''}
                       </figcaption>
                     </figure>

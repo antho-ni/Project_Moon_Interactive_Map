@@ -23,7 +23,7 @@ export function WikiImage({ src, caption, letter, ring, hazardLevel }: WikiImage
       ) : (
         <DistrictSeal letter={letter} ring={ring} hazardLevel={hazardLevel} />
       )}
-      <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-[#0d0505]/90 backdrop-blur text-[9px] text-ash font-mono text-center">
+      <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-obsidian/90 backdrop-blur text-[9px] text-ash font-mono text-center">
         {caption}
       </figcaption>
     </figure>

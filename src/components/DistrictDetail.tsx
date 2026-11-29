@@ -44,12 +44,12 @@ export function DistrictDetail({ district, onClose }: DistrictDetailProps) {
   const images = district.images ?? []
 
   return (
-    <div ref={panelRef} className="district-detail fixed inset-0 z-50 bg-[#0d0505]/96 backdrop-blur-md flex flex-col pointer-events-auto">
+    <div ref={panelRef} className="district-detail fixed inset-0 z-50 bg-obsidian/96 backdrop-blur-md flex flex-col pointer-events-auto">
       {/* Header */}
       <div className="flex items-center justify-between p-6 border-b border-line/40 corner-bracket-red tl">
         <div className="flex items-center gap-4">
           <div className="w-10 h-10 bg-gold rounded flex items-center justify-center">
-            <span className="text-[#0d0505] font-bold text-xl">{district.letter}</span>
+            <span className="text-obsidian font-bold text-xl">{district.letter}</span>
           </div>
           <div>
             <h2 className="limbus-title text-gold text-2xl tracking-widest">
@@ -134,9 +134,9 @@ export function DistrictDetail({ district, onClose }: DistrictDetailProps) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {district.sinners.map((sinner) => (
-                <figure key={sinner.id} className="relative w-full aspect-square rounded border border-line/30 overflow-hidden bg-[#0a0a0b] flex items-center justify-center">
+                <figure key={sinner.id} className="relative w-full aspect-square rounded border border-line/30 overflow-hidden bg-obsidian flex items-center justify-center">
                   <span className="font-mono text-[10px] text-gold text-center p-2">{sinner.name}</span>
-                  <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-[#0d0505]/90 backdrop-blur text-[9px] text-ash font-mono text-center">
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-1 bg-obsidian/90 backdrop-blur text-[9px] text-ash font-mono text-center">
                     {sinner.affiliation || ''}
                   </figcaption>
                 </figure>
@@ -200,7 +200,7 @@ export function DistrictDetail({ district, onClose }: DistrictDetailProps) {
             <h3 className="font-display text-sm text-crimson uppercase tracking-wider">SURVIVAL ADVISORY</h3>
           </div>
           <div className="hazard-block p-4 rounded border border-crimson/40 text-sm text-offwhite/90 leading-relaxed" style={{
-            backgroundImage: 'repeating-linear-gradient(45deg, #ff3b3b15, #ff3b3b15 8px, transparent 8px, transparent 16px)',
+            backgroundImage: 'repeating-linear-gradient(45deg, #d6282815, #d6282815 8px, transparent 8px, transparent 16px)',
           }}>
             {district.advisory}
           </div>

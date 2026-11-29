@@ -35,7 +35,7 @@ function App() {
       <div className="coord-grid" />
 
       <div
-        className={`fixed inset-0 z-50 bg-[#0d0505] flex flex-col items-center justify-center transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 bg-obsidian flex flex-col items-center justify-center transition-opacity duration-300 ${
           bootOverlayVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >

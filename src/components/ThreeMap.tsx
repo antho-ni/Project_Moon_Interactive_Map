@@ -157,8 +157,8 @@ export function ThreeMap({
       rendererRef.current = renderer
 
       const scene = new THREE.Scene()
-      scene.background = new THREE.Color(0x0d0505)
-      scene.fog = new THREE.FogExp2(0x0d0505, 0.0009)
+      scene.background = new THREE.Color(0x0a0a0a)
+      scene.fog = new THREE.FogExp2(0x0a0a0a, 0.0009)
       sceneRef.current = scene
 
       const camera = new THREE.PerspectiveCamera(
@@ -303,8 +303,8 @@ export function ThreeMap({
           g.save()
           g.shadowColor = 'rgba(0,0,0,.9)'
           g.shadowBlur = 6
-          g.fillStyle = '#ff5757'
-          g.font = '34px "Bebas Neue", Impact, sans-serif'
+          g.fillStyle = '#d4af37'
+          g.font = '34px "Cinzel", serif'
           g.fillText(k, p[0], p[1] + 8)
           g.shadowBlur = 0
           g.fillStyle = '#e9a9a9'

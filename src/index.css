@@ -9,9 +9,9 @@
   --color-offwhite: #e5e0d8;
   --color-ash: #8a867e;
   --color-line: #3a2a20;
-  --font-display: 'Cinzel', serif;
+  --font-display: 'Bebas Neue', sans-serif;
   --font-body: 'Pretendard', system-ui, sans-serif;
-  --font-mono: 'ExcelsiorSans', 'Mikodacs', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 @keyframes pulse-gold {
@@ -387,11 +387,11 @@
   }
 
   .cinzel {
-    font-family: 'Cinzel', 'Oswald', serif;
+    font-family: 'Bebas Neue', sans-serif;
   }
 
   .font-sans {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Pretendard', system-ui, sans-serif;
   }
 
   .font-mono {

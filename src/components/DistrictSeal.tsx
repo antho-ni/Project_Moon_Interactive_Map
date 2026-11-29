@@ -40,7 +40,7 @@ function DistrictSeal({ letter, ring, hazardLevel }: { letter: string; ring: str
 
     // District letter
     ctx.fillStyle = sealColor
-    ctx.font = 'bold 64px "Cinzel", serif'
+    ctx.font = 'bold 64px "Bebas Neue", sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText(letter, 100, 100)

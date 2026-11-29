@@ -759,4 +759,12 @@
   .dossier-scroll::-webkit-scrollbar-thumb:hover {
     background: #c02a2a;
   }
+
+  .bg-line {
+    background-color: var(--color-line);
+  }
+
+  .border-line {
+    border-color: var(--color-line);
+  }
 }

@@ -12,7 +12,7 @@ interface WikiImageProps {
 export function WikiImage({ src, caption, letter, ring, hazardLevel }: WikiImageProps) {
   const [loaded, setLoaded] = useState(true)
   return (
-    <figure className="relative w-full aspect-video rounded border border-line/30 overflow-hidden bg-[#0a0a0b]">
+    <figure className="relative w-full aspect-video rounded border border-line/30 overflow-hidden bg-obsidian">
       {loaded ? (
         <img
           src={src}

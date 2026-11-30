@@ -90,14 +90,6 @@ export function IntroStory({ onComplete }: StoryScreenProps) {
           {screen.body}
         </p>
         <p className="story-detail font-mono text-[10px] text-ash/60">{screen.detail}</p>
-
-        <div className="mt-8 flex items-center gap-4 text-[10px] text-ash font-mono uppercase tracking-wider">
-          <span>{index + 1} / {STORY_SCREENS.length}</span>
-          <div className="w-px h-3 bg-line mx-2" />
-          <span className={isLast ? 'text-gold' : 'text-ash'}>
-            {isLast ? '[ENTER THE CITY]' : '[NEXT]'}
-          </span>
-        </div>
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[9px] text-ash/50 font-mono uppercase tracking-widest">

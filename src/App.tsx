@@ -4,11 +4,12 @@ import { DossierPanel } from './components/DossierPanel'
 import { DistrictDetail } from './components/DistrictDetail'
 import { DistrictIndex } from './components/DistrictIndex'
 import { IntroStory } from './components/IntroStory'
+import { Cinematic } from './components/Cinematic'
 import districts from '@/data/districts.json'
 import districtLore from '@/data/district-lore.json'
 
 type View = 'map' | 'detail'
-type AppState = 'boot' | 'story' | 'app'
+type AppState = 'boot' | 'story' | 'cinematic' | 'app'
 
 function App() {
   const [appState, setAppState] = useState<AppState>('boot')
@@ -22,12 +23,18 @@ function App() {
 
   const selectedLore = districtLore.find((d) => d.id === selectedDistrictId) ?? null
 
+  const ringText = selectedLore?.keyDetails.ring ? selectedLore.keyDetails.ring : ''
+
   const onEnterDistrict = useCallback(() => {
     setView('detail')
   }, [])
 
   const onExitDistrict = useCallback(() => {
     setView('map')
+  }, [])
+
+  const enterCinematic = useCallback(() => {
+    setAppState('cinematic')
   }, [])
 
   const enterApp = useCallback(() => {
@@ -54,7 +61,10 @@ function App() {
       </div>
 
       {/* Intro story */}
-      {appState === 'story' && <IntroStory onComplete={enterApp} />}
+      {appState === 'story' && <IntroStory onComplete={enterCinematic} />}
+
+      {/* Cinematic transition */}
+      {appState === 'cinematic' && <Cinematic onComplete={enterApp} />}
 
       {/* Title top-left */}
       <header className="absolute top-0 left-0 z-30 flex flex-col gap-1 px-5 py-4 corner-bracket-red tl pointer-events-none">
@@ -86,14 +96,14 @@ function App() {
                 >
                   {selectedDistrictId ? (
                     <>
-                      <p className="eyebrow">{(selectedLore?.keyDetails.ring || '').charAt(0).toUpperCase() + (selectedLore?.keyDetails.ring || '').slice(1).toLowerCase()}</p>
+                      <p className="eyebrow">{ringText.charAt(0).toUpperCase() + ringText.slice(1).toLowerCase()}</p>
                       <div className="flex items-center baseline gap-3 mb-2">
                         <span className="big-letter">{String.fromCharCode(64 + selectedDistrictId)}</span>
                         <span className="district-name">{selectedLore?.wing.toUpperCase()}</span>
                       </div>
                       <dl className="grid grid-cols-2 gap-2 text-xs mt-2 mb-3 border-t border-line/40 pt-2">
                         <dt className="eyebrow text-[10px]">Ring</dt>
-                        <dd className="font-mono text-[11px] text-offwhite">{selectedLore?.keyDetails.ring.toUpperCase()}</dd>
+                        <dd className="font-mono text-[11px] text-offwhite">{ringText.toUpperCase()}</dd>
                         <dt className="eyebrow text-[10px]">Status</dt>
                         <dd className="font-mono text-[11px]">
                           <span className={`status-badge ${

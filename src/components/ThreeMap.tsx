@@ -131,6 +131,7 @@ export function ThreeMap({
   const bRefsRef = useRef<Record<string, THREE.InstancedMesh>>({})
   const bldTallestRef = useRef<Record<string, number>>({})
   const labelRefsRef = useRef<Record<string, THREE.Sprite>>({})
+  const edgeRefsRef = useRef<Record<string, THREE.LineSegments>>({})
 
   // Keep the latest callbacks/props in refs so the scene is never torn down on update
   const onDistrictSelectRef = useRef(onDistrictSelect)
@@ -166,6 +167,15 @@ export function ThreeMap({
       const spr = labelRefsRef.current[key]
       if (spr) {
         gsap.to(spr.scale, { x: isSelected ? 58 : 0, y: isSelected ? 58 : 0, z: 1, duration: 0.6, ease: 'power3.inOut' })
+      }
+      const edge = edgeRefsRef.current[key]
+      if (edge) {
+        gsap.to(edge.material, {
+          opacity: isSelected ? 1 : 0.4,
+          color: isSelected ? 0xd4af37 : 0xff4a4a,
+          duration: 0.6,
+          ease: 'power3.inOut',
+        })
       }
     })
   }, [])
@@ -396,6 +406,7 @@ export function ThreeMap({
         )
         edges.rotation.x = -Math.PI / 2
         scene.add(edges)
+        edgeRefsRef.current[k] = edges
 
         // --- Procedural buildings for this district ---
         const sc = centroid(cells[k])

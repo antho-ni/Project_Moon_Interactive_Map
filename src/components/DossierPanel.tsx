@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import type { DistrictLore } from '@/types'
@@ -87,6 +87,16 @@ export function DossierPanel({ district, spoilerLevel, onClose, onEnterDistrict 
     },
     { scope: panelRef, dependencies: [district, tab] }
   )
+
+  useEffect(() => {
+    const onOutsideClick = (e: MouseEvent) => {
+      if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
+        onClose()
+      }
+    }
+    document.addEventListener('mousedown', onOutsideClick)
+    return () => document.removeEventListener('mousedown', onOutsideClick)
+  }, [onClose])
 
   if (!district) return null
 

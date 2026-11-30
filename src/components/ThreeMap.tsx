@@ -92,6 +92,20 @@ function centroid(p: number[][]) {
   return [x / p.length, y / p.length]
 }
 
+function seeded(sd: number) {
+  return () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296 }
+}
+
+function pointInPoly(poly: number[][], x: number, y: number) {
+  let c = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1]
+    const xj = poly[j][0], yj = poly[j][1]
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c
+  }
+  return c
+}
+
 export function ThreeMap({
   onDistrictSelect,
   selectedDistrictId,
@@ -113,6 +127,10 @@ export function ThreeMap({
     toP: THREE.Vector3
   } | null>(null)
   const hoveredRef = useRef<string | null>(null)
+  const bGroupRef = useRef<THREE.Group | null>(null)
+  const bRefsRef = useRef<Record<string, THREE.InstancedMesh>>({})
+  const bldTallestRef = useRef<Record<string, number>>({})
+  const labelRefsRef = useRef<Record<string, THREE.Sprite>>({})
 
   // Keep the latest callbacks/props in refs so the scene is never torn down on update
   const onDistrictSelectRef = useRef(onDistrictSelect)
@@ -127,6 +145,7 @@ export function ThreeMap({
     const hil = highlightedIdsRef.current
     meshesRef.current.forEach((m) => {
       const id = m.userData.id as DistrictId
+      const key = m.userData.key as string
       const isSelected = sel != null && id === sel
       const isHighlighted = hil != null && hil.includes(id)
       if (isSelected) {
@@ -140,11 +159,19 @@ export function ThreeMap({
         m.userData.base.emissiveIntensity = 0.55
         riseTo(m, 0)
       }
+      const bInst = bRefsRef.current[key]
+      if (bInst) {
+        gsap.to(bInst.position, { y: isSelected ? 6 : 0, duration: 0.6, ease: 'power3.inOut' })
+      }
+      const spr = labelRefsRef.current[key]
+      if (spr) {
+        gsap.to(spr.scale, { x: isSelected ? 58 : 0, y: isSelected ? 58 : 0, z: 1, duration: 0.6, ease: 'power3.inOut' })
+      }
     })
   }, [])
 
   const riseTo = useCallback((m: THREE.Mesh, targetY: number) => {
-    gsap.to(m.position, { y: targetY, duration: 0.25, ease: 'power2.out' })
+    gsap.to(m.position, { y: targetY, duration: 0.6, ease: 'power3.inOut' })
   }, [])
 
   useEffect(() => {
@@ -320,6 +347,27 @@ export function ThreeMap({
       const byKey: Record<string, THREE.Mesh> = {}
       const sideMat = new THREE.MeshStandardMaterial({ color: 0x4a0f14, emissive: 0x2a0508, roughness: 0.8 })
 
+      // --- Shared building resources ---
+      const bGroup = new THREE.Group()
+      scene.add(bGroup)
+      bGroupRef.current = bGroup
+
+      const unitBox = new THREE.BoxGeometry(1, 1, 1)
+      const bMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.75,
+        metalness: 0.1,
+        emissive: 0x1a0306,
+      })
+      bMat.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nvarying vec3 vWp; varying float vSide;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvec4 wp4 = modelMatrix * instanceMatrix * vec4(position, 1.0); vWp = wp4.xyz; vSide = abs(normal.y) < 0.5 ? 1.0 : 0.0;')
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\nvarying vec3 vWp; varying float vSide;\nfloat h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }')
+          .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n{ vec2 cell = vec2(floor((vWp.x + vWp.z) / 3.2), floor(vWp.y / 4.0));\nfloat wx = step(0.35, fract((vWp.x + vWp.z) / 3.2)) * step(fract((vWp.x + vWp.z) / 3.2), 0.8);\nfloat wy = step(0.3, fract(vWp.y / 4.0)) * step(fract(vWp.y / 4.0), 0.75);\nfloat lit = step(0.62, h21(cell + floor(vWp.xz * 0.37)));\ntotalEmissiveRadiance += vec3(1.0, 0.38, 0.3) * wx * wy * lit * vSide * 0.85; }`)
+      }
+
       keys.forEach((k, idx) => {
         const c = centroid(cells[k])
         const shrink = 0.985
@@ -348,6 +396,72 @@ export function ThreeMap({
         )
         edges.rotation.x = -Math.PI / 2
         scene.add(edges)
+
+        // --- Procedural buildings for this district ---
+        const sc = centroid(cells[k])
+        const ring = ringOf(k)
+        const rnd = seeded(500 + idx * 131)
+        const step = { core: 7, inner: 8, middle: 9, outer: 10 }[ring]!
+        const bbase = { core: 34, inner: 26, middle: 19, outer: 12 }[ring]!
+        const shrunk = cells[k].map((p) => [sc[0] + (p[0] - sc[0]) * 0.88, sc[1] + (p[1] - sc[1]) * 0.88])
+        const ang = rnd() * Math.PI
+        const ca = Math.cos(ang), sa = Math.sin(ang)
+        const list: [number, number, number, number][] = []
+        let btop = 0
+        const districtH = m.userData.h
+
+        for (let gx = -160; gx <= 160; gx += step) {
+          for (let gy = -160; gy <= 160; gy += step) {
+            const jx = gx + (rnd() - 0.5) * step * 0.25
+            const jy = gy + (rnd() - 0.5) * step * 0.25
+            const px = sc[0] + jx * ca - jy * sa
+            const py = sc[1] + jx * sa + jy * ca
+            if (!pointInPoly(shrunk, px, py)) continue
+            if (rnd() < 0.12) continue
+            const w = step * (0.5 + rnd() * 0.25)
+            let hh = bbase * (0.35 + rnd() * 1.1)
+            if (rnd() < 0.06) hh *= 2.1
+            btop = Math.max(btop, hh)
+            list.push([px, py, w, hh])
+          }
+        }
+        // --- Procedural buildings for this district ---
+        if (list.length > 0) {
+          const im = new THREE.InstancedMesh(unitBox, bMat, list.length)
+          const dummy = new THREE.Object3D()
+          const tint = new THREE.Color()
+          list.forEach((b, n) => {
+            dummy.position.set(b[0] - CX, districtH + b[3] / 2, b[1] - CY)
+            dummy.rotation.set(0, ang, 0)
+            dummy.scale.set(b[2], b[3], b[2])
+            dummy.updateMatrix()
+            im.setMatrixAt(n, dummy.matrix)
+            tint.setHSL(0.0 + rnd() * 0.03, 0.55, 0.13 + rnd() * 0.08 + (b[3] / 90) * 0.1)
+            im.setColorAt(n, tint)
+          })
+          im.instanceMatrix.needsUpdate = true
+          if (im.instanceColor) im.instanceColor.needsUpdate = true
+          bGroup.add(im)
+          bRefsRef.current[k] = im
+          bldTallestRef.current[k] = btop
+        }
+
+        // Label sprite (always visible above district, independent of buildings toggle)
+        const cv = document.createElement('canvas')
+        cv.width = cv.height = 128
+        const g2 = cv.getContext('2d')!
+        g2.textAlign = 'center'
+        g2.shadowColor = 'rgba(0,0,0,.95)'
+        g2.shadowBlur = 10
+        g2.fillStyle = '#d4af37'
+        g2.font = '96px "Bebas Neue", Impact, sans-serif'
+        g2.fillText(k, 64, 98)
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false, depthWrite: false }))
+        sp.scale.setScalar(0)
+        sp.renderOrder = 10
+        sp.position.set(SEEDS[k][0] - CX, districtH + btop + 24, SEEDS[k][1] - CY)
+        scene.add(sp)
+        labelRefsRef.current[k] = sp
       })
 
       meshesRef.current = meshes
@@ -395,13 +509,17 @@ export function ThreeMap({
             m.userData.base.emissiveIntensity = 1.6
             riseTo(m, 6)
             selectedMeshRef.current = m
+            const spr = labelRefsRef.current[k]
+            if (spr) {
+              gsap.to(spr.scale, { x: 58, y: 58, z: 1, duration: 0.6, ease: 'power3.inOut' })
+            }
             onDistrictSelectRef.current(letterToId(k))
           }
         }
         down = null
       })
-    renderer.domElement.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return
+      renderer.domElement.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return
       const k = pick(e)
       const selKey = selectedMeshRef.current?.userData.key
 
@@ -413,13 +531,25 @@ export function ThreeMap({
           highlightedIdsRef.current != null && highlightedIdsRef.current.includes(prevId)
         prev.userData.base.emissiveIntensity = prevHighlighted ? 1.1 : 0.55
         riseTo(prev, 0)
+        const prevSpr = labelRefsRef.current[hoveredRef.current]
+        if (prevSpr && hoveredRef.current !== selKey) {
+          gsap.to(prevSpr.scale, { x: 0, y: 0, z: 1, duration: 0.6, ease: 'power3.inOut' })
+        }
       }
 
       if (k && k !== selKey) {
         hoveredRef.current = k
         byKey[k].userData.base.emissiveIntensity = 1.0
         riseTo(byKey[k], 3)
+        const curSpr = labelRefsRef.current[k]
+        if (curSpr) {
+          gsap.to(curSpr.scale, { x: 34, y: 34, z: 1, duration: 0.6, ease: 'power3.inOut' })
+        }
       } else if (!k && hoveredRef.current && hoveredRef.current !== selKey) {
+        const prevSpr = labelRefsRef.current[hoveredRef.current]
+        if (prevSpr) {
+          gsap.to(prevSpr.scale, { x: 0, y: 0, z: 1, duration: 0.6, ease: 'power3.inOut' })
+        }
         hoveredRef.current = null
       }
       renderer.domElement.style.cursor = k ? 'pointer' : 'grab'
@@ -433,6 +563,10 @@ export function ThreeMap({
           highlightedIdsRef.current != null && highlightedIdsRef.current.includes(prevId)
         prev.userData.base.emissiveIntensity = prevHighlighted ? 1.1 : 0.55
         riseTo(prev, 0)
+        const prevSpr = labelRefsRef.current[hoveredRef.current]
+        if (prevSpr) {
+          gsap.to(prevSpr.scale, { x: 0, y: 0, z: 1, duration: 0.6, ease: 'power3.inOut' })
+        }
         hoveredRef.current = null
       }
       renderer.domElement.style.cursor = 'grab'
@@ -454,8 +588,8 @@ export function ThreeMap({
 
         const fly = flyRef.current
         if (fly) {
-          fly.t = Math.min(1, fly.t + 0.035)
-          const e = 1 - Math.pow(1 - fly.t, 3)
+          fly.t = Math.min(1, fly.t + 0.012)
+          const e = fly.t * fly.t * (3 - 2 * fly.t)
           const ctrl = controlsRef.current!
           const cam = cameraRef.current!
           ctrl.target.lerpVectors(fly.fromT, fly.toT, e)
@@ -474,6 +608,8 @@ export function ThreeMap({
 
       return () => {
         tex.dispose()
+        unitBox.dispose()
+        bMat.dispose()
         window.removeEventListener('resize', resize)
         cancelAnimationFrame(frameId)
         renderer.dispose()
@@ -486,11 +622,30 @@ export function ThreeMap({
         meshesRef.current = []
         byKeyRef.current = {}
         selectedMeshRef.current = null
+        if (bGroupRef.current) {
+          scene.remove(bGroupRef.current)
+          bGroupRef.current = null
+        }
+        bRefsRef.current = {}
+        labelRefsRef.current = {}
+        bldTallestRef.current = {}
       }
     } catch (err) {
       console.error('ThreeMap initialization failed:', err)
     }
   }, [applyHighlights])
 
-  return <div ref={containerRef} className="w-full h-full bg-[#07090d] touch-none" />
+  return (
+    <div ref={containerRef} className="w-full h-full bg-[#07090d] touch-none">
+      <button
+        onClick={() => {
+          const nv = !(bGroupRef.current?.visible ?? true)
+          if (bGroupRef.current) bGroupRef.current.visible = nv
+        }}
+        className="absolute bottom-5 left-5 z-40 px-2.5 py-1.5 text-xs font-mono border border-ash/30 bg-charcoal text-offwhite hover:border-gold hover:text-gold transition backdrop-blur"
+      >
+        BUILDINGS: {(bGroupRef.current?.visible ?? true) ? 'on' : 'off'}
+      </button>
+    </div>
+  )
 }

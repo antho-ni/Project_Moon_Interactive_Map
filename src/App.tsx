@@ -4,12 +4,11 @@ import { DossierPanel } from './components/DossierPanel'
 import { DistrictDetail } from './components/DistrictDetail'
 import { DistrictIndex } from './components/DistrictIndex'
 import { IntroStory } from './components/IntroStory'
-import { Cinematic } from './components/Cinematic'
 import districts from '@/data/districts.json'
 import districtLore from '@/data/district-lore.json'
 
 type View = 'map' | 'detail'
-type AppState = 'boot' | 'story' | 'cinematic' | 'app'
+type AppState = 'boot' | 'story' | 'app'
 
 function App() {
   const [appState, setAppState] = useState<AppState>('boot')
@@ -31,10 +30,6 @@ function App() {
 
   const onExitDistrict = useCallback(() => {
     setView('map')
-  }, [])
-
-  const enterCinematic = useCallback(() => {
-    setAppState('cinematic')
   }, [])
 
   const enterApp = useCallback(() => {
@@ -61,10 +56,7 @@ function App() {
       </div>
 
       {/* Intro story */}
-      {appState === 'story' && <IntroStory onComplete={enterCinematic} />}
-
-      {/* Cinematic transition */}
-      {appState === 'cinematic' && <Cinematic onComplete={enterApp} />}
+      {appState === 'story' && <IntroStory onComplete={enterApp} />}
 
       {/* Title top-left */}
       <header className="absolute top-0 left-0 z-30 flex flex-col gap-1 px-5 py-4 corner-bracket-red tl pointer-events-none">

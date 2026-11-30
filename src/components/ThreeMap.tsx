@@ -635,6 +635,10 @@ export function ThreeMap({
     }
   }, [applyHighlights])
 
+  useEffect(() => {
+    applyHighlights()
+  }, [selectedDistrictId, applyHighlights])
+
   return (
     <div ref={containerRef} className="w-full h-full bg-[#07090d] touch-none">
       <button
